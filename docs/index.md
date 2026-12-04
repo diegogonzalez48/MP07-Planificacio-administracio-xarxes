@@ -6,7 +6,7 @@ Apunts de teoria del mòdul **MP07 (0370) Planificació i administració de xarx
 | Camp | Valor |
 | --- | --- |
 | Durada | 110 h al centre (33 setmanes, unes 3,3 h/setmana) + 53 h d'estada a l'empresa |
-| Equipament | Commutadors i encaminadors Cisco, D-Link i MikroTik reals, i Packet Tracer |
+| Equipament | Commutadors i encaminadors Cisco, D-Link, MikroTik i OpenWrt reals, i Packet Tracer |
 | Sistemes | Ubuntu Server 26.04 LTS i AlmaLinux 10.3 (també com a encaminadors), Proxmox VE 9.3 |
 | Referència | Cisco NetAcad CCNA: ITN, SRWE i ENSA |
 

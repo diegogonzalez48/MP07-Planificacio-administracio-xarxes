@@ -5,7 +5,7 @@
 !!! abstract "A6 · Interconnexió de seus: VLSM, CIDR i OSPF (16 h, setmanes 24–28)"
     - Pla d'adreçament amb VLSM i sumarització CIDR.
     - Sessió curta de RIPv1/RIPv2 com a context.
-    - OSPF d'una àrea amb ruta per defecte entre Cisco, MikroTik i FRRouting.
+    - OSPF d'una àrea amb ruta per defecte entre Cisco, MikroTik i FRRouting (a Linux i, si hi cap, a l'OpenWrt del DIR-882).
     - **Lliurable (Pt6):** interconnexió de les seus del projecte.
 
 ## 1. VLSM i sumarització CIDR

@@ -4,7 +4,7 @@
 
 !!! abstract "A7 · Sortida a Internet: NAT, PAT i perímetre (12 h, setmanes 28–31)"
     - NAT estàtic, dinàmic, PAT i reenviament de ports a Cisco.
-    - NAT i reenviament de ports amb firewalld i IPFire.
+    - NAT i reenviament de ports amb firewalld, IPFire i OpenWrt.
     - Recerca sobre l'evolució de les tecnologies d'accés (de l'ADSL a l'FTTH i el 5G).
     - **Lliurable (Pt7):** sortida a Internet i serveis publicats de 0375.
 
@@ -60,7 +60,7 @@ sudo firewall-cmd --zone=external --add-forward-port=port=443:proto=tcp:toaddr=1
 sudo firewall-cmd --reload
 ```
 
-A RHEL i AlmaLinux 10, el reenviament entre zones es fa amb *policy sets* (vegeu la documentació de Red Hat a la bibliografia de la programació). IPFire fa el mateix des de la interfície web (zones verda i vermella).
+A RHEL i AlmaLinux 10, el reenviament entre zones es fa amb *policy sets* (vegeu la documentació de Red Hat a la bibliografia de la programació). IPFire fa el mateix des de la interfície web (zones verda i vermella), i OpenWrt amb les zones `lan` i `wan` del seu tallafoc: vegeu [OpenWrt al DIR-882](openwrt-dir882.md#6-tallafoc-per-zones-nat-i-reenviament-de-ports).
 
 **De iptables a l'eina actual.** Els apunts antics (RHEL 4, Ubuntu 16.04) feien servir iptables. Avui Ubuntu i RHEL fan servir nftables per sota, i les ordres iptables només funcionen com a capa de compatibilitat.
 
@@ -126,4 +126,4 @@ Els criteris amb asterisc (\*) estan contextualitzats o afegits a la programaci�
 | 7d\*. Descriu les característiques de les tecnologies Frame Relay, RDSI i ADSL i les situa en l'evolució cap a la fibra. | 4 |
 | 7e\*. Descriu les analogies i diferències entre les tecnologies «Wifi» i «Wimax», i les compara amb Wi-Fi 6/7 i 5G. | 4 i [RA2](ra2-integracio.md) |
 | 7f\*. Descriu les característiques de les tecnologies UMTS i HSDPA i la seva evolució cap a 4G i 5G. | 4 |
-| 7g\*. Configura NAT i reenviament de ports en un encaminador o tallafoc Linux (firewalld, IPFire). | 3 |
+| 7g\*. Configura NAT i reenviament de ports en un encaminador o tallafoc Linux (firewalld, IPFire, OpenWrt). | 3 |

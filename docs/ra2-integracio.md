@@ -5,7 +5,7 @@
 !!! abstract "A2 · Pla d'adreces de l'organització, cablejat i xarxa sense fils (14 h, setmanes 5–8)"
     - Muntatge i verificació de cables directes, creuats i de consola.
     - Exercicis de numeració (qüestionari de Moodle) i subxarxes IPv4 i IPv6.
-    - Configuració d'adaptadors a Windows i Linux i d'un punt d'accés Aironet 1830i amb WPA3.
+    - Configuració d'adaptadors a Windows i Linux i d'un punt d'accés Aironet 1830i i d'un DIR-882 amb OpenWrt, tots dos amb WPA3.
     - **Lliurable (Pt2):** pla d'adreces de l'organització (gestió, servidors, usuaris, veu i enllaços) que fan servir 0374 i 0375.
 
 ## 1. Sistemes de numeració
@@ -216,7 +216,7 @@ Un comprovador de cables verifica la continuïtat dels 8 fils i l'ordre; un cert
 - **2,4 GHz**: més abast, però només 3 canals que no se solapen (1, 6 i 11) i moltes interferències.
 - **5 i 6 GHz**: més canals i velocitat, menys abast i pitjor a través de parets.
 - **Seguretat**: WPA3-Personal (contrasenya amb SAE) o WPA3-Enterprise (802.1X amb un servidor RADIUS, que es configura a C037). WEP i WPA-TKIP estan trencats.
-- **Arquitectura**: punts d'accés autònoms, gestionats per una controladora (WLC) o, com els Aironet 1830i del laboratori, amb Mobility Express (un dels punts d'accés fa de controladora).
+- **Arquitectura**: punts d'accés autònoms, gestionats per una controladora (WLC) o, com els Aironet 1830i del laboratori, amb Mobility Express (un dels punts d'accés fa de controladora). El DIR-882 amb OpenWrt és un encaminador domèstic que fa també de punt d'accés autònom: vegeu [OpenWrt al DIR-882](openwrt-dir882.md#7-punt-dacces-wi-fi).
 - Un analitzador d'espectre o una aplicació d'escaneig Wi-Fi ajuda a triar el canal menys ocupat.
 
 ## Autoavaluació

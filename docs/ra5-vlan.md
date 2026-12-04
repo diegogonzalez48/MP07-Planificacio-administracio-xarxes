@@ -5,6 +5,7 @@
 !!! abstract "A5 · VLAN de l'organització i encaminament entre VLAN (14 h, setmanes 19–23)"
     - VLAN de gestió, servidors, usuaris i veu; troncals 802.1Q.
     - Router-on-a-stick al Cisco 1941 i SVI al Catalyst 3850; VTPv3.
+    - Les mateixes VLAN en un DIR-882 amb OpenWrt (DSA), amb troncal cap al 2960.
     - Diagnòstic d'incidències provocades pel docent.
     - **Lliurable (Pt5):** xarxa segmentada on 0374 hi posa el domini AD i 0375 els serveis.
 
@@ -71,6 +72,9 @@ SW3(config-if)# no shutdown
 ```
 
 En un commutador de nivell 2, la SVI només serveix per gestionar-lo (adreça IP per a SSH i SNMP), i cal indicar-li una passarel·la amb `ip default-gateway`.
+
+!!! tip "Les VLAN en un equip OpenWrt"
+    Al DIR-882 amb OpenWrt, els ports d'accés i troncals es declaren amb seccions `bridge-vlan` (`lan1:u*` sense etiqueta, `lan4:t` amb etiqueta) i les interfícies `br-lan.10`, `br-lan.20` fan de SVI. Vegeu [OpenWrt al DIR-882](openwrt-dir882.md#4-interficies-ports-i-vlan-dsa).
 
 ## 5. VTP: administració centralitzada de VLAN
 

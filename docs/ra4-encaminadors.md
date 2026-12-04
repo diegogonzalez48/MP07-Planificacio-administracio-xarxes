@@ -3,7 +3,7 @@
 > **RA4.** Administra les funcions bàsiques d'un encaminador (router) establint opcions de configuració per a la seva integració a la xarxa.
 
 !!! abstract "A4 · Encaminadors: rutes estàtiques, DHCP i ACL (18 h, setmanes 14–18)"
-    - Configuració bàsica de Cisco 1941 i MikroTik, registre de configuració i recuperació de contrasenya.
+    - Configuració bàsica de Cisco 1941, MikroTik i OpenWrt, registre de configuració i recuperació de contrasenya.
     - Rutes estàtiques IPv4/IPv6, per defecte i flotants.
     - DHCP amb reserves i relay (`ip helper-address`) cap al servidor DHCP de 0375; ACL amb nom.
     - Repetició amb AlmaLinux 10 i Ubuntu 26.04 com a encaminador.
@@ -204,6 +204,10 @@ sudo firewall-cmd --reload
 ```
 
 **Comprovació**: `tcpdump -ni enp2s0 icmp` a l'encaminador mentre un client fa ping cap a una altra xarxa; s'ha de veure el paquet entrar per una interfície i sortir per l'altra. Si arriba però no torna, falta la ruta de tornada a l'altre extrem.
+
+## 12. OpenWrt: un Linux fet encaminador
+
+El DIR-882 del laboratori porta OpenWrt, un Linux pensat per a encaminadors. Les rutes estàtiques, el DHCP (dnsmasq) i el filtratge (zones de tallafoc sobre nftables) es configuren amb LuCI o amb l'ordre `uci`, i el resultat és equivalent al de les seccions 5, 7 i 9. La pàgina [OpenWrt al DIR-882](openwrt-dir882.md) té la instal·lació, els exemples i una comparativa ordre per ordre amb Cisco IOS i MikroTik.
 
 ## Autoavaluació
 

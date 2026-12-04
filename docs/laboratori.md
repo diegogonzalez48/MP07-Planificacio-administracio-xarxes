@@ -24,6 +24,7 @@ Cada equip treballa amb el seu propi rang dins del pla d'adreces que es dissenya
 | Commutadors Cisco Catalyst 2900 XL / 3500 XL (IOS 12.0, fora de suport) | Recuperació de contrasenya, actualització de l'IOS i comparativa amb equips actuals (A3) |
 | Encaminadors Cisco 1841 i 1941 | Configuració bàsica, rutes estàtiques, DHCP, ACL, OSPF i NAT (A4, A6, A7) |
 | MikroTik E50UG (RouterOS) | Segon fabricant per a encaminament i NAT (A6, A7) |
+| D-Link DIR-882 (A1/R1) amb OpenWrt 25.12 | Tercer sistema d'encaminament, de codi obert: Wi-Fi WPA2/WPA3, VLAN amb DSA, DHCP, tallafoc per zones, NAT i syslog. Vegeu [OpenWrt al DIR-882](openwrt-dir882.md) (A2, A4, A5, A7, A8; A6 opcional) |
 | Commutadors D-Link DGS-1100-05 (HW B1 i V2 A1) i DGS-1510 | Gestió web i monitoratge SNMP amb Zabbix (A8) |
 | Cisco Aironet 1830i (Mobility Express), WLC 2504/3504 | Xarxa sense fils WPA2/WPA3 (A2) |
 | Cisco ASA 5508-X | Demostració de tallafoc perimetral i NAT (A7) |
@@ -34,7 +35,7 @@ Els equips declarats fora de suport (2900/3500 XL, 1841, WLC 2504, Aironet 1200)
 
 ## Programari
 
-Cisco Packet Tracer, PuTTY, screen, Tera Term, Wireshark, tcpdump, nmap, iperf3, ipcalc, mtr, Zabbix 7.0 LTS, Grafana, FRRouting, firewalld i nftables, Python (Netmiko), expect i Git. Ampliació: GNS3 o Containerlab, Ansible, FreeRADIUS.
+Cisco Packet Tracer, PuTTY, screen, Tera Term, Wireshark, tcpdump, nmap, iperf3, ipcalc, mtr, Zabbix 7.0 LTS, Grafana, FRRouting, OpenWrt 25.12 (LuCI i UCI), firewalld i nftables, Python (Netmiko), expect i Git. Ampliació: GNS3 o Containerlab, Ansible, FreeRADIUS.
 
 !!! tip "Packet Tracer"
     Es descarrega des de [NetAcad](https://www.netacad.com/) amb el compte de l'alumne. Totes les pràctiques es fan primer
@@ -54,8 +55,8 @@ Són al Moodle del mòdul.
 | Actiu del laboratori | Base que desplega l'MP07 | C037 (defensa) | C038 (atac i forense) |
 | --- | --- | --- | --- |
 | Catalyst 2900/3500 XL, 2960, 2960-X, 3850, D-Link DGS-1100/1510 | VLAN 802.1Q, STP, SSHv2, seguretat de port bàsica, SNMPv3 | DHCP snooping, DAI, IP Source Guard, BPDU Guard, VLAN de veu, aïllament dels equips fora de suport | Port mirroring (SPAN), ARP spoofing, DHCP starvation, captura de Telnet i SNMPv2c al 2900 XL |
-| Cisco 1841/1941 i MikroTik E50UG | Encaminament estàtic i OSPF, inter-VLAN, servidor DHCP, NAT/PAT, ruta per defecte | ACL ampliades, uRPF, filtratge bogon, túnels IPsec i WireGuard | Enumeració de rutes i serveis exposats |
-| Aironet 1830i, WLC 2504/3504 | Xarxa sense fils bàsica (Mobility Express) | WPA2/WPA3-Enterprise amb 802.1X i RADIUS | Auditoria WEP/WPA-TKIP, Evil Twin |
+| Cisco 1841/1941, MikroTik E50UG i DIR-882 (OpenWrt) | Encaminament estàtic i OSPF, inter-VLAN, servidor DHCP, NAT/PAT, ruta per defecte | ACL ampliades, uRPF, filtratge bogon, túnels IPsec i WireGuard | Enumeració de rutes i serveis exposats |
+| Aironet 1830i, WLC 2504/3504, DIR-882 (OpenWrt) | Xarxa sense fils bàsica (Mobility Express i OpenWrt, WPA2/WPA3 personal) | WPA2/WPA3-Enterprise amb 802.1X i RADIUS, WireGuard a OpenWrt | Auditoria WEP/WPA-TKIP, Evil Twin |
 | ASA 5508-X, IPFire | Perímetre i reenviament de ports bàsic | OPNsense/Suricata, mitigació DoS | Proves d'evasió del tallafoc |
 | Zabbix, Grafana | SNMPv3, syslog i traps | Alertes de seguretat | Correlació d'incidents |
 

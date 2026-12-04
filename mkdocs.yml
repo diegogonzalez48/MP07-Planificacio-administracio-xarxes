@@ -34,6 +34,7 @@ theme:
 nav:
   - Inici: index.md
   - Laboratori: laboratori.md
+  - "OpenWrt al DIR-882": openwrt-dir882.md
   - Resultats d'aprenentatge:
       - "RA1 · Estructura de les xarxes": ra1-arquitectures.md
       - "RA2 · Integració i adreçament": ra2-integracio.md
