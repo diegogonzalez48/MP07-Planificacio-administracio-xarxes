@@ -5,6 +5,7 @@
 - [Cisco NetAcad](https://www.netacad.com/es): CCNA ITN, SRWE i ENSA
 - Aquests apunts, organitzats per resultats d'aprenentatge.
 - Fulls d'ordres: [grplyler/cisco-cheatsheet](https://github.com/grplyler/cisco-cheatsheet) ([ipcisco](https://ipcisco.com/cheat-sheets/) és de pagament; [PacketLife](https://packetlife.net/library/cheat-sheets/) està trencat)
+- Fulls resum i infografies de xarxes: [Networks Baseline](https://www.instagram.com/networks.baseline/) (Instagram, @networks.baseline)
 
 ## Universitat
 - UOC, fitxes 2026: [Estructura de redes](https://apps.uoc.edu/PlaDocent/PlaDocent?Semestre=20261&SignatureCode=75.591&Context=3&Locale=es), [Diseño de redes](https://apps.uoc.edu/PlaDocent/PlaDocent?Semestre=20261&SignatureCode=75.576&Context=3&Locale=es), [Seguridad en redes](https://apps.uoc.edu/PlaDocent/PlaDocent?Semestre=20261&SignatureCode=75.574&Context=3&Locale=es)
