@@ -212,6 +212,12 @@ Un comprovador de cables verifica la continuïtat dels 8 fils i l'ordre; un cert
 | Wi-Fi 5 | 802.11ac | 5 GHz | 3,5 Gbit/s |
 | Wi-Fi 6 / 6E | 802.11ax | 2,4, 5 i 6 GHz (6E) | 9,6 Gbit/s |
 | Wi-Fi 7 | 802.11be | 2,4, 5 i 6 GHz | 46 Gbit/s |
+| Wi-Fi 8 \* | 802.11bn | 2,4, 5 i 6 GHz | ≈ Wi-Fi 7 (no augmenta la velocitat màxima) |
+
+!!! warning "\* Dades provisionals"
+    Wi-Fi 8 (IEEE 802.11bn, *Ultra High Reliability*) encara és un esborrany: el Draft 2.0 es va aprovar el juliol de 2026 i la ratificació de l'IEEE està prevista per al 2028, amb la certificació de la Wi-Fi Alliance cap a principis del mateix any. Les xifres poden canviar.
+
+    A diferència de les generacions anteriors, no busca més velocitat màxima, sinó **més fiabilitat**: més rendiment amb senyal dolent, menys latència, menys pèrdua de paquets i menys consum. Per això fa servir les mateixes bandes i amplades de canal (fins a 320 MHz) que Wi-Fi 7. Ja hi ha xips i prototips basats en l'esborrany, però cap dispositiu certificat.
 
 - **2,4 GHz**: més abast, però només 3 canals que no se solapen (1, 6 i 11) i moltes interferències.
 - **5 i 6 GHz**: més canals i velocitat, menys abast i pitjor a través de parets.
