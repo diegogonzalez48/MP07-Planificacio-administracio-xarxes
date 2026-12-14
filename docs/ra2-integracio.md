@@ -143,6 +143,17 @@ Router# show interfaces transceiver
 
 Als Catalyst 2960-X i 3850 del bastidor els ports SFP són independents i no cal `media-type`.
 
+### Al laboratori: muntar i comprovar enllaços de fibra
+
+La fibra es treballa a la mateixa sessió que el cablejat de coure (criteris 2.1, 2.2 i 2.3). Els passos detallats són a [Fibra òptica al laboratori](fibra-optica.md):
+
+1. **Connectoritzar per fusió** ([pràctica 1](fibra-optica.md#practica-1-fusionar-un-pigtail-sc)): pelar, netejar, tallar amb la talladora FC-200/FC-300, fusionar un *pigtail* SC amb la fusionadora KF-2000 i protegir l'empalmament. S'anota la pèrdua estimada que dona la fusionadora.
+2. **Comprovar** el latiguillo o l'empalmament amb el localitzador visual i, si n'hi ha, amb el mesurador de potència.
+3. **Enllaç de 100 Mbit/s** ([pràctica 2](fibra-optica.md#practica-2-enllac-de-100-mbits-amb-els-convertidors)): dos convertidors LNK-1100 units per fibra, amb un PC o un commutador a cada costat; `ping` i `iperf3` (uns 94 Mbit/s).
+4. **Equip amb targeta de fibra** ([pràctica 3](fibra-optica.md#practica-3-targeta-de-fibra-gigabit-en-un-equip)): la StarTech PEX1000MMSC2 en un PC, connectada a un port SFP 1000BASE-SX d'un Catalyst; `ethtool` a Linux i `show interfaces transceiver` al commutador (uns 940 Mbit/s amb `iperf3`).
+
+Si un enllaç de fibra no s'aixeca, l'ordre de revisió és: estàndard igual als dos extrems (SX amb SX, FX amb FX), mateix tipus de fibra, TX d'un extrem a RX de l'altre (intercanviar les dues fibres en un costat) i connectors nets.
+
 ## 6. Cablejat de coure: directe, creuat i de consola
 
 Els connectors RJ45 segueixen la norma TIA-568 en una de les dues variants:

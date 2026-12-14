@@ -76,6 +76,25 @@ Els ports els registra la [IANA](https://www.iana.org/assignments/service-names-
 
 A l'FTTH arriba un sol fil a cada casa. GPON separa els dos sentits per longitud d'ona (1490 nm de baixada i 1310 nm de pujada) i reparteix el temps de pujada entre els abonats que comparteixen el divisor òptic.
 
+### Al laboratori: reconèixer els medis físics
+
+Abans de la teoria de les capes, cada grup identifica a la mà el material del laboratori i n'omple una fitxa (medi, connector, estàndard, velocitat, abast, longitud d'ona):
+
+| Material | Què cal observar |
+| --- | --- |
+| Latiguillos de coure Cat 5e / Cat 6 i cable de consola | Categoria impresa a la coberta, connector RJ-45, ordre dels colors, si és blindat |
+| Latiguillos i *pigtails* de fibra SC | Color de la coberta: **taronja** multimode OM1/OM2, **aigua** OM3/OM4 (l'OM4 també en violeta), **verd llima** OM5 i **groc** monomode. El diàmetre del nucli (50, 62,5 o 9 µm) sol anar imprès |
+| Convertidors LNK-1100 | L'etiqueta: 10/100BASE-TX a **100BASE-FX**, multimode, **1310 nm**, 2 km, connectors SC dúplex (TX i RX) |
+| Targeta StarTech PEX1000MMSC2 | **1000BASE-SX** (850 nm), multimode, 550 m, SC dúplex, bus PCI Express x1 |
+| Transceptors SFP dels commutadors | Model gravat (SX, LX, T…), connector LC, longitud d'ona |
+
+Demostració del docent (10 minuts): dos PC units amb els dos convertidors LNK-1100 i un latiguillo SC–SC, `ping` entre ells i, després, desconnectar una sola de les dues fibres per veure que l'enllaç cau (cada fibra porta un sentit). Amb un localitzador visual de llum vermella es veu la llum sortint per l'altre extrem del latiguillo, **desconnectat dels equips**.
+
+Pregunta per a la fitxa: es poden connectar la targeta StarTech i un convertidor LNK-1100 amb un latiguillo SC–SC? (No: 1000BASE-SX a 850 nm contra 100BASE-FX a 1310 nm; vegeu [Fibra òptica al laboratori](fibra-optica.md).)
+
+!!! warning "Seguretat"
+    No es mira mai l'extrem d'una fibra connectada a un equip encès: la llum de 850 i 1310 nm és invisible. Les normes completes són a [Fibra òptica al laboratori](fibra-optica.md#seguretat).
+
 ## 7. Accés al medi
 
 - **CSMA/CD**: Ethernet compartit (bus, concentrador). Es detecten les col·lisions i es retransmet. Amb commutadors i dúplex complet ja no hi ha col·lisions.
