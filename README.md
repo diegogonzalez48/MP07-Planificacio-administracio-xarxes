@@ -6,6 +6,22 @@ Apunts de teoria del mòdul **MP07 (0370) Planificació i administració de xarx
 (perfil ciberseguretat), organitzats per resultats d'aprenentatge (RA1–RA7). Exemples amb Cisco IOS
 (Packet Tracer i equips reals), MikroTik, Ubuntu Server 26.04 i AlmaLinux 10.3.
 
+Dues parts:
+
+- **Teoria del currículum** (`docs/teoria/`): els set blocs de continguts oficials, amb els títols i la numeració del currículum, explicats de manera general.
+
+| Bloc | Títol |
+| --- | --- |
+| [1](docs/teoria/1-caracteritzacio-xarxes.md) | Caracterització de xarxes |
+| [2](docs/teoria/2-integracio-elements.md) | Integració d'elements en una xarxa |
+| [3](docs/teoria/3-commutadors.md) | Configuració i administració de commutadors |
+| [4](docs/teoria/4-encaminadors.md) | Configuració i administració bàsica d'encaminadors |
+| [5](docs/teoria/5-xarxes-virtuals.md) | Configuració de xarxes virtuals |
+| [6](docs/teoria/6-protocols-dinamics.md) | Configuració i administració de protocols dinàmics |
+| [7](docs/teoria/7-acces-internet.md) | Configuració de l'accés a Internet des d'una LAN |
+
+- **Guia del laboratori**: com es treballa cada RA amb l'equipament de l'aula.
+
 | RA | Tema |
 | --- | --- |
 | [RA1](docs/ra1-arquitectures.md) | Estructura de les xarxes |

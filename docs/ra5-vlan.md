@@ -2,6 +2,10 @@
 
 > **RA5.** Configura xarxes locals virtuals identificant-ne el camp d'aplicació.
 
+
+!!! tip "Teoria general"
+    Aquesta pàgina explica com es treballa al laboratori. La teoria completa, amb els títols del currículum, és a [5. Configuració de xarxes virtuals](teoria/5-xarxes-virtuals.md).
+
 !!! abstract "A5 · VLAN de l'organització i encaminament entre VLAN (14 h, setmanes 19–23)"
     - VLAN de gestió, servidors, usuaris i veu; troncals 802.1Q.
     - Router-on-a-stick al Cisco 1941 i SVI al Catalyst 3850; VTPv3.

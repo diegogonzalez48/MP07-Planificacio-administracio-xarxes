@@ -2,6 +2,10 @@
 
 > **RA3.** Administra commutadors establint opcions de configuració per a la seva integració a la xarxa.
 
+
+!!! tip "Teoria general"
+    Aquesta pàgina explica com es treballa al laboratori. La teoria completa, amb els títols del currículum, és a [3. Configuració i administració de commutadors](teoria/3-commutadors.md).
+
 !!! abstract "A3 · Commutadors gestionats i segurs (18 h, setmanes 9–13)"
     - Accés per consola i SSH, configuració bàsica i VLAN de gestió.
     - Taula MAC, seguretat de port, ports protegits, STP i EtherChannel.

@@ -2,6 +2,10 @@
 
 > **RA1.** Reconeix l'estructura de les xarxes de dades identificant-ne els elements i els principis de funcionament.
 
+
+!!! tip "Teoria general"
+    Aquesta pàgina explica com es treballa al laboratori. La teoria completa, amb els títols del currículum, és a [1. Caracterització de xarxes](teoria/1-caracteritzacio-xarxes.md).
+
 !!! abstract "A1 · Arquitectures de xarxa i organització d'Internet (14 h, setmanes 1–4)"
     - Captura amb Wireshark d'una petició HTTP i d'un inici de sessió SSH per relacionar-ne les capes.
     - Recerca sobre organismes d'Internet, sistemes autònoms i punts neutres (RIPE NCC, CATNIX, RedIRIS).

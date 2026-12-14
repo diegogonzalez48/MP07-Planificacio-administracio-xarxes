@@ -50,6 +50,12 @@ tanquen amb una prova individual i un qüestionari.
 
 ## Com fer servir aquests apunts
 
+Els apunts tenen dues parts:
+
+- **[Teoria del currículum](teoria/index.md)**: els continguts oficials del mòdul, amb els mateixos títols i la mateixa numeració que el currículum, explicats de manera general (amb exemples de Cisco IOS i Linux). És la referència per estudiar i preparar les proves.
+- **Guia del laboratori** (les pàgines RA1–RA7 d'aquesta taula): com es fa tot això amb els equips de l'aula, activitat per activitat.
+
+
 - Cada pàgina comença amb el que es fa a l'activitat i acaba amb preguntes d'**autoavaluació** i la relació
   entre cada **criteri d'avaluació** i l'apartat on es treballa.
 - Les ordres de Cisco IOS es poden provar a Packet Tracer abans de fer-les a l'equip real.

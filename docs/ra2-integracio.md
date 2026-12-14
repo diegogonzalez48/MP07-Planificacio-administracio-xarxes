@@ -2,6 +2,10 @@
 
 > **RA2.** Integra ordinadors i perifèrics en xarxes cablejades i sense fils, avaluant-ne el funcionament i les prestacions.
 
+
+!!! tip "Teoria general"
+    Aquesta pàgina explica com es treballa al laboratori. La teoria completa, amb els títols del currículum, és a [2. Integració d'elements en una xarxa](teoria/2-integracio-elements.md).
+
 !!! abstract "A2 · Pla d'adreces de l'organització, cablejat i xarxa sense fils (14 h, setmanes 5–8)"
     - Muntatge i verificació de cables directes, creuats i de consola.
     - Exercicis de numeració (qüestionari de Moodle) i subxarxes IPv4 i IPv6.

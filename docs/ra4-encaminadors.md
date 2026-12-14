@@ -2,6 +2,10 @@
 
 > **RA4.** Administra les funcions bàsiques d'un encaminador (router) establint opcions de configuració per a la seva integració a la xarxa.
 
+
+!!! tip "Teoria general"
+    Aquesta pàgina explica com es treballa al laboratori. La teoria completa, amb els títols del currículum, és a [4. Configuració i administració bàsica d'encaminadors](teoria/4-encaminadors.md).
+
 !!! abstract "A4 · Encaminadors: rutes estàtiques, DHCP i ACL (18 h, setmanes 14–18)"
     - Configuració bàsica de Cisco 1941, MikroTik i OpenWrt, registre de configuració i recuperació de contrasenya.
     - Rutes estàtiques IPv4/IPv6, per defecte i flotants.

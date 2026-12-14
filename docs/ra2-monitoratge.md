@@ -2,6 +2,10 @@
 
 > **RA2.** Integra ordinadors i perifèrics en xarxes cablejades i sense fils, avaluant-ne el funcionament i les prestacions (criteris 2h i 2i).
 
+
+!!! tip "Teoria general"
+    Aquesta pàgina explica com es treballa al laboratori. La teoria completa, amb els títols del currículum, és a [2. Integració d'elements en una xarxa (SNMP)](teoria/2-integracio-elements.md#monitoratge-amb-snmp-criteri-29).
+
 !!! abstract "A8 · Monitoratge de la xarxa amb SNMPv3, syslog i Zabbix (4 h, setmanes 31–33)"
     - Zabbix a Proxmox amb SNMPv3 (v2c només als D-Link que no admeten v3).
     - Syslog, traps i alertes de caiguda d'enllaç.

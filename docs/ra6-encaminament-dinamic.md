@@ -2,6 +2,10 @@
 
 > **RA6.** Realitza tasques avançades d'administració de xarxa analitzant i utilitzant protocols dinàmics d'encaminament.
 
+
+!!! tip "Teoria general"
+    Aquesta pàgina explica com es treballa al laboratori. La teoria completa, amb els títols del currículum, és a [6. Configuració i administració de protocols dinàmics](teoria/6-protocols-dinamics.md).
+
 !!! abstract "A6 · Interconnexió de seus: VLSM, CIDR i OSPF (16 h, setmanes 24–28)"
     - Pla d'adreçament amb VLSM i sumarització CIDR.
     - Sessió curta de RIPv1/RIPv2 com a context.

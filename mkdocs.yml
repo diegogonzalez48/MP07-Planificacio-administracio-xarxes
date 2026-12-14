@@ -14,6 +14,7 @@ theme:
   features:
     - navigation.instant
     - navigation.sections
+    - navigation.indexes
     - navigation.top
     - navigation.footer
     - toc.follow
@@ -35,9 +36,18 @@ theme:
         name: Mode clar
 nav:
   - Inici: index.md
-  - Laboratori: laboratori.md
-  - "OpenWrt al DIR-882": openwrt-dir882.md
-  - Resultats d'aprenentatge:
+  - Teoria del currículum:
+      - teoria/index.md
+      - "1. Caracterització de xarxes": teoria/1-caracteritzacio-xarxes.md
+      - "2. Integració d'elements en una xarxa": teoria/2-integracio-elements.md
+      - "3. Commutadors": teoria/3-commutadors.md
+      - "4. Encaminadors": teoria/4-encaminadors.md
+      - "5. Xarxes virtuals": teoria/5-xarxes-virtuals.md
+      - "6. Protocols dinàmics": teoria/6-protocols-dinamics.md
+      - "7. Accés a Internet des d'una LAN": teoria/7-acces-internet.md
+  - Guia del laboratori:
+      - Laboratori: laboratori.md
+      - "OpenWrt al DIR-882": openwrt-dir882.md
       - "RA1 · Estructura de les xarxes": ra1-arquitectures.md
       - "RA2 · Integració i adreçament": ra2-integracio.md
       - "RA3 · Commutadors": ra3-commutadors.md

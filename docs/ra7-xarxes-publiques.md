@@ -2,6 +2,10 @@
 
 > **RA7.** Connecta xarxes privades a xarxes públiques identificant i aplicant diferents tecnologies.
 
+
+!!! tip "Teoria general"
+    Aquesta pàgina explica com es treballa al laboratori. La teoria completa, amb els títols del currículum, és a [7. Configuració de l'accés a Internet des d'una LAN](teoria/7-acces-internet.md).
+
 !!! abstract "A7 · Sortida a Internet: NAT, PAT i perímetre (12 h, setmanes 28–31)"
     - NAT estàtic, dinàmic, PAT i reenviament de ports a Cisco.
     - NAT i reenviament de ports amb firewalld, IPFire i OpenWrt.
