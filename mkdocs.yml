@@ -48,6 +48,7 @@ nav:
   - Guia del laboratori:
       - Laboratori: laboratori.md
       - "OpenWrt al DIR-882": openwrt-dir882.md
+      - "Fibra òptica al laboratori": fibra-optica.md
       - "RA1 · Estructura de les xarxes": ra1-arquitectures.md
       - "RA2 · Integració i adreçament": ra2-integracio.md
       - "RA3 · Commutadors": ra3-commutadors.md

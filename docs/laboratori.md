@@ -30,6 +30,9 @@ Cada equip treballa amb el seu propi rang dins del pla d'adreces que es dissenya
 | Cisco ASA 5508-X | Demostració de tallafoc perimetral i NAT (A7) |
 | Servidor SuperMicro H8DGT-HF amb Proxmox VE 9.3 | Màquines virtuals AlmaLinux 10.3, Ubuntu 26.04, Zabbix 7.0 LTS i IPFire |
 | Cables de consola, crimpadores, comprovadors de cable | Muntatge i verificació de cablejat (A2) |
+| Talladores de fibra FC-200 i FC-300, fusionadora KF-2000, *pigtails* i latiguillos SC | Preparació i fusió de fibres i comprovació d'enllaços. Vegeu [Fibra òptica al laboratori](fibra-optica.md) (A2) |
+| Convertidors de mitjà LNK-1100 (10/100BASE-TX ↔ 100BASE-FX, multimode, 1310 nm, SC) | Enllaços de fibra de 100 Mbit/s, per parelles (A2) |
+| Targetes StarTech PEX1000MMSC2 (PCIe, 1000BASE-SX, SC) | Integració d'un equip per fibra a 1 Gbit/s, amb un port SX de commutador (A2, A3) |
 
 Els equips declarats fora de suport (2900/3500 XL, 1841, WLC 2504, Aironet 1200) es fan servir només en topologies aïllades del laboratori.
 

@@ -287,6 +287,11 @@ L'**adaptador** o **targeta de xarxa** (NIC, *Network Interface Card*) connecta 
 - **Controlador** (*driver*): el programari que permet al sistema operatiu fer servir l'adaptador. Sovint el problema d'un adaptador que «no funciona» és el controlador.
 - **Indicadors (LED)**: enllaç (connexió física establerta) i activitat (trànsit), i a vegades el color indica la velocitat.
 
+Quan cal connectar un equip a la fibra, hi ha dues opcions:
+
+- **Targeta de fibra**: un adaptador amb port de fibra (SC o LC) o amb una ranura per a transceptors SFP. Cal que l'estàndard coincideixi amb el de l'altre extrem (per exemple, 1000BASE-SX amb 1000BASE-SX).
+- **Convertidor de mitjà** (*media converter*): una caixa amb un port de coure (RJ-45) i un de fibra que converteix el senyal d'un medi a l'altre. Permet allargar un enllaç de coure més enllà dels 100 m o connectar per fibra equips que no tenen ports de fibra. Es fan servir per parelles, un a cada extrem, i també han de coincidir en estàndard, velocitat, longitud d'ona i tipus de fibra.
+
 En màquines virtuals, l'adaptador és virtual (e1000, VirtIO, vmxnet3) i es connecta a un pont o commutador virtual de l'hipervisor.
 
 ## 2.11 Adaptadors amb fil: instal·lació i configuració
@@ -408,6 +413,28 @@ Material: cable, connectors RJ-45 (de la categoria adequada), protectors, tenall
 | **OTDR** | Perfil complet d'un enllaç de fibra, amb la posició d'empalmaments i avaries |
 
 Molts commutadors tenen una prova de cable integrada (TDR) que es pot llançar des de la línia d'ordres.
+
+### Connectorització i empalmament de fibra (criteris 2.2 i 2.3)
+
+La fibra no es crimpa com el coure. Hi ha tres maneres d'unir-la:
+
+| Mètode | Com | Pèrdua típica | Ús |
+| --- | --- | --- | --- |
+| **Connectors** | Dos connectors units en un adaptador (SC, LC…) | Fins a 0,75 dB per parell segons TIA-568; molt menys amb connectors de qualitat | Punts on cal connectar i desconnectar: panells, equips |
+| **Empalmament per fusió** | Les dues fibres s'alineen i es fonen amb un arc elèctric | Centèsimes de dB (la norma admet fins a 0,3 dB) | Unions permanents; connectorització amb *pigtails* |
+| **Empalmament mecànic** | Les fibres s'uneixen dins d'una peça amb gel adaptador d'índex | Més alta que la fusió | Reparacions ràpides, sense fusionadora |
+
+Per connectoritzar un cable de fibra, el més habitual és **fusionar un *pigtail***: un tros de fibra que ja ve amb el connector polit de fàbrica. El procés té sempre els mateixos passos: posar el protector termoretràctil, **pelar** el recobriment, **netejar** amb alcohol isopropílic, **tallar** amb una talladora de precisió (*cleaver*) perquè l'extrem quedi pla i perpendicular, **fusionar**, i **protegir** l'empalmament escalfant el protector. Les fibres que s'uneixen han de ser del mateix tipus: fusionar una multimode amb una monomode dona pèrdues molt altes.
+
+Comprovació de la fibra:
+
+- **Localitzador visual (VFL)**: injecta llum vermella visible per trobar talls i corbes excessives.
+- **Font de llum i mesurador de potència**: mesuren la pèrdua total de l'enllaç, que s'ha de comparar amb el **pressupost de pèrdues** (suma de l'atenuació per quilòmetre, connectors i empalmaments) i amb el que admet l'estàndard.
+- **OTDR**: dibuixa el perfil de l'enllaç i localitza cada connector, empalmament o avaria.
+- **Microscopi o sonda d'inspecció**: per veure si els connectors estan nets. La brutícia és la primera causa de problemes en fibra.
+
+!!! warning "Seguretat amb la fibra"
+    Els trossos de fibra que sobren són agulles de vidre: es recullen i es llencen en un contenidor tancat. La llum dels equips (850, 1310, 1550 nm) és invisible i pot fer mal als ulls: mai no s'ha de mirar l'extrem d'una fibra connectada.
 
 ### Mapa físic i lògic (criteri 2.8)
 
