@@ -66,7 +66,7 @@ En la pràctica, un protocol també concreta la **codificació** del senyal, l'*
 | **Unidifusió** (*unicast*) | Un sol equip | Un navegador que demana una pàgina |
 | **Multidifusió** (*multicast*) | Un grup d'equips subscrits | Actualitzacions d'OSPF a 224.0.0.5, IPTV |
 | **Difusió** (*broadcast*) | Tots els equips de la xarxa local | Una petició ARP, un DHCPDISCOVER |
-| **Qualsevol difusió** (*anycast*, IPv6 i DNS) | L'equip més proper d'un grup | Servidors arrel del DNS |
+| ***Anycast*** (IPv6 i DNS) | L'equip més proper d'un grup | Servidors arrel del DNS |
 
 ### Organismes d'estandardització i de govern d'Internet
 
@@ -81,7 +81,7 @@ Els protocols són útils perquè són **estàndards**: equips de fabricants dif
 | **TIA** | Cablatge estructurat (ANSI/TIA-568) als Estats Units |
 | **IANA / ICANN** | Coordinen els recursos únics d'Internet: blocs d'adreces, números de port, zona arrel del DNS |
 | **RIR** (registres regionals) | Reparteixen adreces IP i números de sistema autònom per regions. A Europa, Orient Mitjà i part d'Àsia Central: **RIPE NCC** |
-| **W3C** | Estàndards web (HTML, CSS) |
+| **W3C** i **WHATWG** | Estàndards web: el W3C, CSS i accessibilitat; el WHATWG manté l'estàndard viu d'HTML |
 
 ### Per què les xarxes no paren de créixer (criteri 1.1)
 
@@ -473,6 +473,110 @@ Tot el cablatge s'etiqueta i es documenta; és el que permet trobar un cable con
 
 !!! info "Passarel·la per defecte"
     En la configuració d'un equip, la **passarel·la per defecte** (*default gateway*) és l'adreça IP de l'encaminador de la xarxa local a qui s'envien els paquets destinats a altres xarxes. No s'ha de confondre amb el dispositiu «passarel·la» de capa 7.
+
+## Aprofundiment
+
+### Llegir una trama byte a byte
+
+Aquesta és una petició ARP real, tal com surt de la targeta. L'equip `192.168.10.20` pregunta qui té la `192.168.10.80`:
+
+```text
+0x0000:  ffff ffff ffff 001a 2b3c 4d5e 0806 0001
+0x0010:  0800 0604 0001 001a 2b3c 4d5e c0a8 0a14
+0x0020:  0000 0000 0000 c0a8 0a50
+```
+
+| Bytes | Valor | Camp |
+| --- | --- | --- |
+| 0–5 | `ff ff ff ff ff ff` | MAC de destinació: difusió |
+| 6–11 | `00 1a 2b 3c 4d 5e` | MAC d'origen |
+| 12–13 | `08 06` | EtherType: ARP |
+| 14–15 | `00 01` | Tipus de maquinari: Ethernet |
+| 16–17 | `08 00` | Protocol: IPv4 |
+| 18, 19 | `06`, `04` | Longitud de les adreces: 6 i 4 bytes |
+| 20–21 | `00 01` | Operació: 1 = petició (2 = resposta) |
+| 22–27 | `00 1a 2b 3c 4d 5e` | MAC de qui pregunta |
+| 28–31 | `c0 a8 0a 14` | IP de qui pregunta: 192.168.10.20 |
+| 32–37 | tot zeros | MAC buscada: encara no se sap |
+| 38–41 | `c0 a8 0a 50` | IP buscada: 192.168.10.80 |
+
+Són 42 bytes, i el mínim d'Ethernet és 64. Al cable s'hi afegeixen 18 bytes de farciment i els 4 de l'FCS: 42 + 18 + 4 = 64. Les captures fetes a l'equip emissor no els mostren, perquè els posa la targeta.
+
+### Una petició web, paquet a paquet
+
+La mateixa parella d'equips, demanant una pàgina de tres caràcters (captura real, resumida):
+
+```text
+ 1  ARP  Request who-has 192.168.10.80 tell 192.168.10.20
+ 2  ARP  Reply 192.168.10.80 is-at 00:1a:2b:00:00:80
+ 3  .20:35962 > .80:80   [S]   seq 3655069644, mss 1460        ← SYN
+ 4  .80:80 > .20:35962   [S.]  seq 1666809740, ack 3655069645  ← SYN-ACK
+ 5  .20:35962 > .80:80   [.]   ack 1                           ← ACK: connexió oberta
+ 6  .20:35962 > .80:80   [P.]  76 bytes                        ← petició HTTP
+ 7  .80:80 > .20:35962   [.]   ack 77
+ 8  .80:80 > .20:35962   [P.]  41 bytes                        ← resposta
+ 9  .20:35962 > .80:80   [.]   ack 42
+10  .80:80 > .20:35962   [F.]                                  ← FIN
+11  .20:35962 > .80:80   [F.]                                  ← FIN
+12  .80:80 > .20:35962   [.]                                   ← tancada
+```
+
+- L'`ack` és sempre **el proper byte que s'espera**: SYN i FIN compten com un byte. Per això el servidor respon `3655069645`, un més.
+- La **MSS** de 1460 surt de l'MTU: 1500 − 20 (IP) − 20 (TCP).
+- El client tria un port **efímer** (35962); el servidor escolta sempre al 80.
+
+I si no hi ha cap servei al port? La mateixa prova al port 81:
+
+```text
+.20:49702 > .80:81   [S]
+.80:81 > .20:49702   [R.]        ← RST: «aquí no escolta ningú»
+```
+
+| Resposta al SYN | Què vol dir |
+| --- | --- |
+| SYN-ACK | Servei actiu |
+| RST | L'equip hi és, però el servei no: *connection refused* |
+| Res | Tallafoc que descarta, equip apagat o ruta incorrecta: *timed out* |
+
+Aquesta taula resol moltes incidències: «rebutjada» i «temps esgotat» són problemes **diferents**.
+
+### Quant ocupa de debò una trama
+
+Per cada trama, a més dels 1518 bytes, el cable porta 8 de preàmbul i 12 de separació: **1538 bytes** per transportar 1460 de dades TCP.
+
+> Rendiment màxim: 1460 / 1538 = 94,9 %. En un enllaç d'1 Gbit/s, com a molt **949 Mbit/s** de dades.
+
+Amb paquets petits el límit és el nombre de trames. Una trama mínima ocupa 64 + 20 = 84 bytes: a 1 Gbit/s hi caben 1 000 000 000 / (84 × 8) = **1,488 milions de trames per segon**. És el valor que surt a les fitxes dels commutadors (Mpps).
+
+### Diagnosticar per capes
+
+| Capa | Pregunta | Prova |
+| --- | --- | --- |
+| 1 | Hi ha senyal? | LED, `ip link`, comprovador de cables |
+| 2 | Es veuen les MAC? | `ip neigh`, `show mac address-table` |
+| 3 local | Arribo a la passarel·la? | `ping` a la passarel·la |
+| 3 remota | On s'atura? | `traceroute` / `tracert` |
+| 4 | Contesta el port? | `nc -vz equip port`, `Test-NetConnection -Port` |
+| 7 | Contesta l'aplicació? | `curl -v`, `dig` |
+
+Es pot començar per baix, per dalt o pel mig. **Pel mig** (un `ping` a la destinació) sol ser el més ràpid: si funciona, les capes 1 a 3 queden descartades de cop.
+
+## Exercicis resolts
+
+??? example "1. Encapsular a mà"
+    Una aplicació envia 3 000 bytes per TCP en una xarxa Ethernet amb MTU 1500, sense opcions. Quants segments calen i quants bytes viatgen comptant fins a l'FCS?
+
+    MSS 1460: 1460 + 1460 + 80 = **3 segments**. Cadascun hi afegeix 20 (TCP) + 20 (IP) + 18 (Ethernet) = 58 bytes: 3 000 + 3 × 58 = **3 174 bytes**. La tercera trama fa 138 bytes i no necessita farciment.
+
+??? example "2. Interpretar una captura"
+    Un client envia SYN tres vegades, a 0, 1 i 3 segons, i no rep res. Què vol dir i què no pot ser?
+
+    Són retransmissions amb espera creixent: el SYN o la resposta es perden. **No** pot ser que el servei estigui aturat en un equip accessible sense tallafoc, perquè hauria arribat un RST. Cal buscar un tallafoc, l'equip apagat o la ruta de tornada.
+
+??? example "3. Convertir amb sentit"
+    Quin EtherType és `0x86DD` i quin valor decimal té? I quina IP és `0xC0000250`?
+
+    0x86DD = 8·4096 + 6·256 + 13·16 + 13 = 32768 + 1536 + 208 + 13 = **34525**: IPv6. `C0 00 02 50` = 192.0.2.80.
 
 ## Per repassar
 

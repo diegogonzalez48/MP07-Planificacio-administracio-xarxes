@@ -392,6 +392,104 @@ El pont arrel s'ha de triar a propòsit: normalment el commutador de **distribuc
     - Ports arrel: a SW-A i SW-B, el port connectat directament a SW-C (cost 4 davant de 8).
     - Enllaç SW-A–SW-B: tots dos tenen cost 4 fins a l'arrel; el port designat és el del commutador amb el BID més baix, SW-A (mateixa prioritat, MAC més baixa). El port de **SW-B** cap a SW-A queda **bloquejat**.
 
+## Aprofundiment
+
+### La taula MAC, trama a trama
+
+Commutador acabat d'engegar, amb A al port 1, B al 2 i C al 3. A fa ping a B:
+
+| Trama | Origen → destí | Què aprèn | Què fa |
+| --- | --- | --- | --- |
+| Petició ARP | A → difusió | A és al port 1 | **Inunda**: 2 i 3 |
+| Resposta ARP | B → A | B és al port 2 | Reenvia només a l'1 |
+| ICMP *echo* | A → B | Res de nou | Reenvia només al 2 |
+| Resposta ICMP | B → A | Res de nou | Reenvia només a l'1 |
+
+C només ha vist la petició ARP. El commutador **aprèn de l'origen i decideix amb la destinació**: no cal cap configuració.
+
+Conseqüències pràctiques:
+
+- Per localitzar un equip es busca la seva MAC: `show mac address-table address 001a.2b3c.4d5e`. Si surt a un port **troncal**, l'equip és en un altre commutador i s'hi repeteix la cerca.
+- Un analitzador connectat a un port qualsevol no veu el trànsit dels altres. Cal un port **mirall** (SPAN):
+
+```text
+S1(config)# monitor session 1 source interface fastethernet0/5 both
+S1(config)# monitor session 1 destination interface fastethernet0/24
+```
+
+### Agregació d'enllaços (EtherChannel)
+
+Dos cables entre els mateixos commutadors: STP en bloquejaria un. Amb **EtherChannel** es tracten com un de sol, sumen capacitat i, si en falla un, el trànsit continua per l'altre.
+
+```text
+S1(config)# interface range gigabitethernet0/1 - 2
+S1(config-if-range)#  channel-group 1 mode active        ! LACP, l'estàndard (802.1AX)
+S1(config-if-range)# interface port-channel 1
+S1(config-if)#  switchport mode trunk
+S1# show etherchannel summary
+Group  Port-channel  Protocol    Ports
+1      Po1(SU)       LACP        Gi0/1(P)  Gi0/2(P)
+```
+
+`SU` vol dir capa 2 i en ús; `P`, que el port és dins del grup. Els dos extrems han de tenir la mateixa velocitat, el mateix mode i les mateixes VLAN.
+
+| Extrem A | Extrem B | Es forma? |
+| --- | --- | --- |
+| `active` | `active` o `passive` | Sí, LACP |
+| `passive` | `passive` | No: cap dels dos comença |
+| `on` | `on` | Sí, sense negociació; una errada de cablatge pot fer un bucle |
+| `on` | `active` | No |
+
+**Una sola transferència no va més ràpida**: cada conversa s'assigna a un enllaç segons les adreces. Dos enllaços d'1 Gbit/s donen 2 Gbit/s en total per a molts clients, no 2 Gbit/s per a un.
+
+### RSTP: per què convergeix de pressa
+
+L'STP clàssic espera que caduquin uns temporitzadors; RSTP **negocia**:
+
+1. Un port designat proposa a l'altre extrem passar a reenviar.
+2. El veí bloqueja momentàniament els altres ports no extrems, per assegurar que no hi ha cap bucle, i ho accepta.
+3. L'enllaç passa a reenviar immediatament i el veí repeteix la negociació cap avall.
+
+A més, un port **alternatiu** és un camí de reserva ja calculat: si cau el port arrel, el substitueix a l'instant. Cal que els enllaços entre commutadors siguin *full duplex* (punt a punt) i que els ports d'usuari estiguin marcats com a extrems amb `portfast`.
+
+### Quant triga un bucle a tombar la xarxa
+
+Una sola difusió en un bucle d'1 Gbit/s dona voltes sense parar. Amb trames mínimes, l'enllaç se satura a **1,488 milions de trames per segon**. Cada equip de la xarxa rep aquestes difusions i les ha de processar: per això es bloquegen també els ordinadors i no es pot ni entrar al commutador.
+
+Senyals: tots els LED parpellegen alhora i fixos, CPU del commutador molt alta i missatges de MAC que salta de port:
+
+```text
+%SW_MATM-4-MACFLAP_NOTIF: Host 001a.2b3c.4d5e in vlan 10 is flapping between port Fa0/3 and port Fa0/7
+```
+
+Actuació: desconnectar un dels dos ports del missatge, i **després** buscar la causa (sovint, un cable amb els dos extrems a la roseta o un commutador petit que algú ha portat).
+
+### Llegir la fitxa d'un commutador
+
+Un model de 24 ports d'1 Gbit/s i 4 de 10 Gbit/s:
+
+- **Capacitat de commutació** necessària perquè no es bloquegi: (24 × 1 + 4 × 10) × 2 = **128 Gbit/s** (×2 per *full duplex*).
+- **Taxa de reenviament**: 64 Gbit/s × 1,488 Mpps per cada Gbit/s = **95,2 Mpps**.
+
+Si la fitxa dona valors més baixos, el commutador no pot treballar amb tots els ports a màxima velocitat. També es mira la mida de la taula MAC, el pressupost **PoE** total (no només per port) i els anys d'actualitzacions.
+
+## Exercicis resolts
+
+??? example "1. Quin port es bloqueja?"
+    Quatre commutadors en quadrat: A–B, B–C, C–D i D–A, tots a 1 Gbit/s (cost 4). Prioritats: A 4096, la resta 32768. MAC: B acabada en 0b, C en 0c i D en 0d.
+
+    Arrel: **A**. B i D hi arriben directament (cost 4). C hi arriba per B o per D amb cost 8: **empat**, que es desfà pel BID més baix del veí: guanya **B**. El port de C cap a B és el port arrel. A l'enllaç C–D, el designat és D (cost 4 davant de 8), i el port de **C cap a D queda bloquejat**.
+
+??? example "2. Un port en err-disabled"
+    `show interfaces status err-disabled` mostra Fa0/8 per `psecure-violation`. Què fas?
+
+    Primer, esbrinar què s'hi ha connectat: `show port-security interface fa0/8` dona la darrera MAC. Si és un equip autoritzat que ha canviat, s'actualitza la MAC permesa. Després, `shutdown` i `no shutdown`. Reactivar el port sense mirar la causa és ignorar un avís de seguretat.
+
+??? example "3. Dominis"
+    Un encaminador amb dues interfícies: a una hi ha un commutador amb 10 PC i un concentrador (*hub*) amb 4 PC; a l'altra, un commutador amb 6 PC. Quants dominis hi ha?
+
+    **Difusió**: 2, un per interfície de l'encaminador. **Col·lisió**: al primer commutador, 10 PC + 1 cap al concentrador + 1 cap a l'encaminador = 12; al segon, 6 + 1 = 7. Total, **19**. Els quatre PC del concentrador comparteixen un sol domini.
+
 ## Per repassar
 
 ??? question "1. Què fa un commutador amb una trama la MAC de destinació de la qual no és a la taula?"

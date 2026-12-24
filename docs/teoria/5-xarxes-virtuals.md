@@ -31,7 +31,7 @@ Si la passarel·la de cada VLAN és un sol commutador de distribució, la seva a
 
 - Els dos equips comparteixen una **adreça IP virtual** (i una MAC virtual), que és la que es configura com a passarel·la als clients.
 - Un dels dos és l'**actiu** i respon a aquesta adreça; l'altre és en **espera** i, si deixa de rebre els missatges de l'actiu, n'agafa el paper en pocs segons, sense que els clients hagin de canviar res.
-- Protocols: **HSRP** (Cisco), **VRRP** (estàndard, RFC 5798) i **GLBP** (Cisco, que a més reparteix la càrrega).
+- Protocols: **HSRP** (Cisco), **VRRP** (estàndard, RFC 9568, que el 2024 va substituir la 5798) i **GLBP** (Cisco, que a més reparteix la càrrega).
 
 ```text
 DS1(config)# interface vlan 10
@@ -317,6 +317,103 @@ Alternatives a VTP:
 
 - **Mode transparent a tots els commutadors** i creació de les VLAN amb plantilles o eines d'**automatització** (scripts, Ansible, controladors de xarxa). Moltes organitzacions ho prefereixen perquè elimina el risc de propagació accidental i deixa traça dels canvis.
 - **MVRP** (*Multiple VLAN Registration Protocol*, IEEE 802.1ak, dins de 802.1Q): l'estàndard obert per propagar VLAN entre fabricants (substitut de l'antic GVRP).
+
+## Aprofundiment
+
+### Una trama que canvia de VLAN, pas a pas
+
+PC-A (VLAN 10, `192.168.10.20`) envia un paquet a PC-B (VLAN 20, `192.168.20.30`). Tots dos són al mateix commutador S1, amb un *router-on-a-stick* R1:
+
+| Tram | Etiqueta 802.1Q | MAC origen → destí | IP origen → destí |
+| --- | --- | --- | --- |
+| PC-A → S1 (port d'accés) | Cap | A → R1 | .10.20 → .20.30 |
+| S1 → R1 (troncal) | **10** | A → R1 | .10.20 → .20.30 |
+| R1 → S1 (troncal) | **20** | R1 → B | .10.20 → .20.30 |
+| S1 → PC-B (port d'accés) | Cap | R1 → B | .10.20 → .20.30 |
+
+- L'etiqueta només existeix al **troncal**: els PC no la veuen.
+- El paquet passa **dues vegades** pel mateix cable. Per això l'enllaç d'1 Gbit/s d'un *router-on-a-stick* s'omple amb 1 Gbit/s de trànsit entre VLAN en cada sentit, sumant totes les VLAN.
+- Si PC-A i PC-B fossin a la mateixa VLAN, R1 no hi intervindria.
+
+### Planificar VLAN: un cas complet
+
+Un institut amb 90 equips d'aula, 25 d'administració, 12 servidors, 40 telèfons, fins a 400 mòbils i 15 equips de xarxa:
+
+| VLAN | Nom | Equips | Subxarxa | Adreces | Notes |
+| --- | --- | --- | --- | --- | --- |
+| 10 | AULES | 90 | 10.60.10.0/24 | 254 | DHCP |
+| 20 | ADMIN | 25 | 10.60.20.0/24 | 254 | Accés a gestió acadèmica |
+| 30 | SERVIDORS | 12 | 10.60.30.0/24 | 254 | IP fixes |
+| 40 | VEU | 40 | 10.60.40.0/24 | 254 | QoS, PoE |
+| 50 | WIFI | 400 | 10.60.48.0/22 | 1 022 | Préstecs curts |
+| 99 | GESTIO | 15 | 10.60.99.0/24 | 254 | Només des d'ADMIN de sistemes |
+| 999 | NATIVA | 0 | — | — | Sense ús |
+
+Criteris: el **número de VLAN coincideix amb el tercer octet** quan es pot, es deixa espai per créixer i les xarxes d'usuari no superen uns quants centenars d'equips. El Wi-Fi necessita un /22 i **ha de començar en un múltiple de 4**: 48, no 50.
+
+La matriu de comunicació és tan important com la taula:
+
+| De / a | AULES | ADMIN | SERVIDORS | GESTIO | Internet |
+| --- | --- | --- | --- | --- | --- |
+| **AULES** | Sí | No | Només web i DNS | No | Sí |
+| **ADMIN** | No | Sí | Sí | No | Sí |
+| **WIFI** | No | No | Només DNS | No | Sí |
+
+Separar en VLAN i després encaminar-ho tot sense filtres **no aporta seguretat**: les ACL o el tallafoc són la segona meitat de la feina.
+
+### La VLAN nativa que no coincideix
+
+S1 té la nativa 999 i S2, la 1. El trànsit sense etiqueta que surt d'S1 com a VLAN 999 entra a S2 com a **VLAN 1**: dues VLAN queden unides sense que ningú ho hagi demanat.
+
+```text
+%CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet0/1 (999), with S2 GigabitEthernet0/1 (1).
+```
+
+A més, STP pot bloquejar el port per incoherència. Es corregeix posant la mateixa nativa als dos extrems o etiquetant-la també (`vlan dot1q tag native`).
+
+### Llegir `show interfaces trunk`
+
+```text
+Port        Mode         Encapsulation  Status        Native vlan
+Gi0/1       on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gi0/1       10,20,99
+
+Port        Vlans allowed and active in management domain
+Gi0/1       10,99
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gi0/1       10,99
+```
+
+Són tres filtres successius, i es busca **on desapareix la VLAN**. Aquí la 20 està permesa però no activa: **no s'ha creat** en aquest commutador (`vlan 20`). Si faltés a la primera llista, caldria `switchport trunk allowed vlan add 20`; si només faltés a la tercera, la bloqueja STP.
+
+!!! warning "La paraula `add`"
+    `switchport trunk allowed vlan 30` **substitueix** la llista: les VLAN anteriors deixen de passar i es talla el servei. Per afegir-ne una: `switchport trunk allowed vlan add 30`.
+
+### HSRP: què passa quan cau l'actiu
+
+Amb els temporitzadors per defecte (Hello cada 3 s, espera de 10 s), els clients perden la passarel·la **uns 10 segons**. El que estava en espera agafa l'adreça **i la MAC virtual**, i envia un ARP gratuït perquè els commutadors actualitzin la taula. Els clients no canvien res perquè la seva memòria ARP continua sent bona.
+
+Convé que l'actiu d'HSRP i el **pont arrel de STP siguin el mateix** commutador per a cada VLAN. Si no, el trànsit fa una marrada per l'enllaç entre els dos equips de distribució.
+
+## Exercicis resolts
+
+??? example "1. No hi ha comunicació dins de la VLAN"
+    PC1 (S1) i PC2 (S2) són a la VLAN 30 amb adreces correctes i no es fan ping. Els de la VLAN 10 sí. Per on comences?
+
+    El troncal funciona, perquè la VLAN 10 passa. Es mira `show interfaces trunk` als dos commutadors: la 30 pot no estar **permesa** o no estar **creada**. Després, `show vlan brief` per confirmar els ports d'accés. El cable i l'encaminador queden descartats: el primer pel ping de la VLAN 10 i el segon perquè dins d'una VLAN no hi intervé.
+
+??? example "2. La SVI que no s'aixeca"
+    `show ip interface brief` mostra `Vlan20 192.168.20.1 up/down`. Per què?
+
+    La VLAN no existeix, o no té cap port actiu. Es crea amb `vlan 20`, i s'hi assigna un port connectat o es permet en un troncal actiu. `no shutdown` no ho arregla: això seria `administratively down`.
+
+??? example "3. Quants dominis de difusió?"
+    Tres commutadors units per troncals, amb les VLAN 10, 20 i 30 a tots tres i un router-on-a-stick. Quants dominis de difusió hi ha i a quants commutadors arriba una difusió de la VLAN 20?
+
+    **Tres** amb equips (més el de la nativa, si s'hi connectés algú). Una difusió de la VLAN 20 arriba **als tres** commutadors, encara que en algun no hi hagi cap equip d'aquesta VLAN: per evitar-ho es limita la llista de VLAN permeses a cada troncal.
 
 ## Per repassar
 

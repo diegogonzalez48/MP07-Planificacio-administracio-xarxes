@@ -461,6 +461,113 @@ Es fan amb eines de diagramació (draw.io/diagrams.net, Visio, Packet Tracer) o 
 
 Amb SNMP s'obtenen gràfiques d'ús de les interfícies, d'errors, de temperatura o de CPU, i es generen alertes (per exemple, quan cau un enllaç). Es complementa amb **syslog** (registre centralitzat dels missatges dels equips) i **NetFlow/IPFIX** (qui parla amb qui i quant).
 
+## Aprofundiment
+
+### Per què no s'arriba mai a la velocitat contractada
+
+La velocitat útil depèn de tres coses: les capçaleres, la latència i el medi.
+
+**La latència limita TCP.** L'emissor no pot tenir «en vol» més dades que la finestra. El que cap a l'enllaç és el **producte amplada de banda × retard**:
+
+> 100 Mbit/s × 0,040 s = 4 Mbit = **500 KB** en vol per omplir la línia.
+
+Amb una finestra de 64 KB sense escalar i 40 ms d'anada i tornada, el màxim és 65 535 × 8 / 0,040 = **13,1 Mbit/s**, encara que la línia sigui de 100. Per això existeix l'escalat de finestra, i per això una sola connexió cap a un servidor llunyà va més lenta que cap a un de proper.
+
+**El medi compartit divideix.** Al Wi-Fi, tots els equips d'un canal parlen per torns. Un punt d'accés amb una velocitat d'enllaç de 866 Mbit/s dona uns 500–600 Mbit/s reals, i s'han de repartir entre els clients. Un client lent ocupa més temps d'aire i **alenteix els altres**.
+
+Per mesurar-ho bé: `iperf3` entre dos equips, per cable, en tots dos sentits (`-R`) i amb diverses connexions (`-P 4`). Un test de velocitat des del navegador barreja la xarxa interna, l'operador i el servidor.
+
+### Pressupost d'un enllaç de fibra
+
+Enllaç monomode de 2 km amb 2 connectors i 4 empalmaments per fusió. Les pèrdues es calculen amb els màxims habituals de les normes:
+
+| Element | Pèrdua | Total |
+| --- | --- | --- |
+| Fibra | 2 km × 0,35 dB/km | 0,70 dB |
+| Connectors | 2 × 0,75 dB | 1,50 dB |
+| Empalmaments | 4 × 0,3 dB | 1,20 dB |
+| **Total** | | **3,40 dB** |
+
+Si la fitxa del transceptor diu potència mínima de −9,5 dBm i sensibilitat de −20 dBm, el pressupost és de **10,5 dB**. Marge: 10,5 − 3,4 = 7,1 dB. Se'n reserven 3 per envelliment i reparacions: l'enllaç és viable.
+
+Regla pràctica: **3 dB és la meitat de la potència**, i 10 dB, la desena part.
+
+### Pressupost d'una cobertura Wi-Fi
+
+Pèrdua en espai lliure, amb la distància en metres i la freqüència en MHz: `20·log10(d) + 20·log10(f) − 27,55`.
+
+| | 2,4 GHz (canal 6) | 5 GHz (canal 100) |
+| --- | --- | --- |
+| Potència radiada | 20 dBm | 20 dBm |
+| Pèrdua a 20 m | 66,2 dB | 73,3 dB |
+| Dos envans (exemple) | 6 dB | 10 dB |
+| **Senyal rebut** | **−52 dBm** | **−63 dBm** |
+
+A la mateixa distància, 5 GHz perd uns 7 dB més, i encara més en travessar parets. Per a veu es recomana un mínim de −67 dBm. A canvi, 5 GHz té molts més canals i menys interferències: per això avui es posen **més punts d'accés amb menys potència**.
+
+Pujar la potència del punt d'accés no sempre ajuda: el mòbil sent el punt d'accés, però el punt d'accés no sent el mòbil, que emet amb menys potència.
+
+### El mètode ràpid per a les subxarxes
+
+Per a qualsevol adreça i prefix:
+
+1. Trobar l'**octet interessant**: on la màscara no és ni 255 ni 0.
+2. **Salt** = 256 − valor de la màscara en aquest octet.
+3. La xarxa és el **múltiple del salt** immediatament inferior o igual.
+4. La difusió és la xarxa següent menys 1.
+
+**Exemple**: `10.20.30.200/21`. Màscara 255.255.248.0; octet interessant, el tercer; salt 256 − 248 = 8. Múltiples de 8: 24, 32… El 30 cau al bloc del 24.
+
+> Xarxa **10.20.24.0**, difusió **10.20.31.255**, equips .24.1 – .31.254, 2 046 adreces.
+
+Tres errades habituals:
+
+- creure que `10.20.31.0` és una adreça de xarxa: en un /21 és un equip vàlid;
+- donar per fet que `.255` és sempre difusió;
+- comptar 2ⁿ equips i oblidar de restar-ne 2.
+
+### IPv6: tres coses que canvien
+
+- No hi ha difusió: el **descobriment de veïns** substitueix ARP amb multidifusió, i molesta molt menys equips.
+- Cada interfície té **diverses adreces**: la d'enllaç local (`fe80::/10`), una d'estable i una de temporal per privacitat.
+- La passarel·la s'aprèn dels **anuncis d'encaminador** (RA), no del DHCPv6.
+
+L'adreça EUI-64 d'una MAC es calcula partint-la pel mig, inserint-hi `ff:fe` i **invertint el setè bit** del primer byte:
+
+> `00:1a:2b:3c:4d:5e` amb el prefix `2001:db8:acad:10::/64` → `2001:db8:acad:10:21a:2bff:fe3c:4d5e`
+
+Els sistemes actuals prefereixen identificadors que no revelin la MAC (RFC 7217 i 8981), però l'EUI-64 encara es veu en encaminadors i impressores.
+
+### Del comptador SNMP als Mbit/s
+
+SNMP dona **bytes acumulats**, no velocitat. Es fan dues lectures i es divideix:
+
+> (lectura 2 − lectura 1) × 8 / segons. Exemple: 1 125 000 000 bytes en 300 s → **30 Mbit/s**.
+
+El comptador de 32 bits (`ifInOctets`) torna a zero cada 4,29 GB. A 1 Gbit/s això passa cada **34 segons**, i les gràfiques surten falses. Cal fer servir els de 64 bits: `ifHCInOctets` i `ifHCOutOctets`.
+
+## Exercicis resolts
+
+??? example "1. Quin prefix necessito?"
+    Una aula té 24 equips, un commutador gestionable, un punt d'accés i la passarel·la. Quin prefix mínim i quin triaries?
+
+    24 + 3 = 27 adreces: un /27 en dona 30 i hi cap. Si es preveu que els alumnes hi connectin portàtils, cal passar a un /26 (62) o directament a un /24: a la xarxa privada les adreces no costen res i ampliar una xarxa després és molesta.
+
+??? example "2. Són a la mateixa xarxa?"
+    `192.0.2.94/27` i `192.0.2.97/27` es poden parlar directament?
+
+    Salt 32: 64, 96, 128. El 94 és a 192.0.2.64/27 i el 97, a 192.0.2.96/27. **No**: necessiten un encaminador, encara que els números siguin gairebé iguals i estiguin endollats al mateix commutador.
+
+??? example "3. Màscara equivocada"
+    PC-A és `192.168.10.20/24` i PC-B, `192.168.10.200/25`, amb passarel·la `192.168.10.129`. A fa ping a B. Què passa?
+
+    A creu que B és local, i hi envia l'ARP i el paquet. B creu que A (.20) és fora de la seva xarxa (.128/25) i envia la resposta a **la seva passarel·la**. Si la passarel·la hi sap arribar, funciona fent marrada; si no, falla. És una avaria desconcertant perquè depèn del sentit de la comunicació.
+
+??? example "4. Canals en una planta"
+    Sis punts d'accés en fila a 5 GHz, amb canals de 80 MHz. Quants canals diferents hi ha a Europa sense repetir i què convé fer?
+
+    A les bandes de 5150–5350 i 5470–5725 MHz només hi caben **quatre** blocs de 80 MHz: 36–48, 52–64, 100–112 i 116–128. Tres comparteixen banda amb radars i es poden perdre (DFS). Amb sis punts d'accés, dos haurien de repetir canal. Amb **40 MHz** n'hi ha nou, i no cal repetir: menys velocitat màxima per client, però ningú no es trepitja.
+
 ## Per repassar
 
 ??? question "1. Calcula la xarxa, la difusió i el rang útil de 172.16.45.200/20."

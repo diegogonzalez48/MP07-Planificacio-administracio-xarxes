@@ -417,6 +417,131 @@ R1(config-if)#  ip helper-address 192.168.20.11
 - Un encaminador també pot ser **client** DHCP a la interfície de l'operador: `ip address dhcp`.
 - **IPv6**: l'encaminador pot oferir SLAAC (per defecte, amb `ipv6 unicast-routing`), DHCPv6 sense estat (`ipv6 nd other-config-flag` i un grup `ipv6 dhcp pool` amb el DNS) o DHCPv6 amb estat (`ipv6 nd managed-config-flag`).
 
+## Aprofundiment
+
+### El viatge d'un paquet entre dues xarxes
+
+PC-A (`192.168.10.20`) envia un paquet a `192.168.30.50`, a través de R1 i R2:
+
+| Tram | MAC origen | MAC destí | IP origen | IP destí | TTL |
+| --- | --- | --- | --- | --- | --- |
+| PC-A → R1 | PC-A | R1 (interfície LAN) | .10.20 | .30.50 | 64 |
+| R1 → R2 | R1 (sortida) | R2 (entrada) | .10.20 | .30.50 | 63 |
+| R2 → servidor | R2 (interfície LAN) | Servidor | .10.20 | .30.50 | 62 |
+
+A cada salt, l'encaminador treu la trama, resta 1 al TTL, **torna a calcular la suma de comprovació** de la capçalera IP i construeix una trama nova. Les IP no canvien (si no hi ha NAT). Si el TTL arriba a 0, el paquet es descarta i s'avisa l'origen amb ICMP *time exceeded*: és el que aprofita `traceroute`.
+
+### Triar la ruta: tres filtres, en aquest ordre
+
+1. **Prefix més llarg** que coincideix amb la destinació.
+2. Entre rutes al **mateix** prefix, la **distància administrativa** més baixa.
+3. Entre rutes del mateix protocol, la **mètrica** més baixa.
+
+Taula d'exemple:
+
+```text
+S*    0.0.0.0/0        [1/0]    via 203.0.113.1
+O     10.40.0.0/16     [110/20] via 10.0.0.2
+S     10.40.8.0/21     [1/0]    via 10.0.0.6
+R     10.40.8.0/24     [120/3]  via 10.0.0.10
+```
+
+| Destinació | Coincideixen | Guanya |
+| --- | --- | --- |
+| 10.40.8.25 | /0, /16, /21, /24 | **/24, per RIP**, encara que la seva distància sigui la pitjor |
+| 10.40.9.25 | /0, /16, /21 | /21, estàtica |
+| 10.40.200.1 | /0, /16 | /16, OSPF |
+| 198.51.100.9 | /0 | Ruta per defecte |
+
+L'errada típica és comparar primer la distància administrativa. La distància decideix **quina ruta entra a la taula**; el prefix, **quina es fa servir**.
+
+### Dues sortides a Internet
+
+Una ruta flotant només actua si cau la **interfície**. Si l'enllaç està viu però l'operador no funciona, la ruta principal es queda. Es resol vigilant una adreça:
+
+```text
+R1(config)# ip sla 1
+R1(config-ip-sla)#  icmp-echo 203.0.113.1 source-interface gigabitethernet0/1
+R1(config-ip-sla-echo)#  frequency 10
+R1(config)# ip sla schedule 1 life forever start-time now
+R1(config)# track 1 ip sla 1 reachability
+R1(config)# ip route 0.0.0.0 0.0.0.0 203.0.113.1 track 1        ! principal, condicionada
+R1(config)# ip route 0.0.0.0 0.0.0.0 198.51.100.1 10            ! reserva, distància 10
+```
+
+Quan la prova falla, la ruta principal desapareix i entra la de reserva. Vigilar només la porta de l'operador no detecta avaries més enllà; per fer-ho cal provar una adreça més llunyana, amb una ruta fixa cap a ella per la línia principal.
+
+### ACL: pensar com l'encaminador
+
+Una ACL es llegeix **línia per línia i s'atura a la primera coincidència**. L'ordre és part de la regla:
+
+```text
+! Incorrecte: la segona línia no s'arriba a aplicar mai
+R1(config)# ip access-list extended USUARIS-IN
+R1(config-ext-nacl)#  permit ip 192.168.10.0 0.0.0.255 any
+R1(config-ext-nacl)#  deny tcp 192.168.10.0 0.0.0.255 host 192.168.20.5 eq 22
+```
+
+Correcció, aprofitant els números de seqüència, sense esborrar tota la llista:
+
+```text
+R1(config)# ip access-list extended USUARIS-IN
+R1(config-ext-nacl)#  no 20
+R1(config-ext-nacl)#  5 deny tcp 192.168.10.0 0.0.0.255 host 192.168.20.5 eq 22 log
+R1# show ip access-lists USUARIS-IN
+Extended IP access list USUARIS-IN
+    5 deny tcp 192.168.10.0 0.0.0.255 host 192.168.20.5 eq 22 log (3 matches)
+    10 permit ip 192.168.10.0 0.0.0.255 any (412 matches)
+```
+
+Els **comptadors** són la prova que una regla s'aplica. Una línia sempre a zero és inútil o està tapada per una d'anterior.
+
+**El trànsit de tornada.** Una ACL no recorda les connexions. Si es filtra l'entrada des d'Internet, també es bloquegen les respostes. `permit tcp any any established` deixa passar els segments amb ACK o RST, però no comprova que responguin a res i no serveix per a UDP. Per a això hi ha els tallafocs **amb estat**.
+
+**Provar sense quedar-se fora.** Abans d'aplicar una ACL en remot: `reload in 10`. Si es perd l'accés, l'equip es reinicia amb la configuració anterior; si tot va bé, `reload cancel` i es desa.
+
+### Interpretar `ping` i `traceroute`
+
+| A l'IOS | Significat | On mirar |
+| --- | --- | --- |
+| `!!!!!` | Correcte | — |
+| `.!!!!` | El primer es perd mentre es resol l'ARP | Normal |
+| `.....` | Sense resposta | Ruta d'anada **o de tornada**, tallafoc |
+| `U.U.U` | Un encaminador diu que la destinació és inabastable | Falta la ruta en aquell encaminador, o una ACL (`!A` a `traceroute`) |
+| `!.!.!` | Una sí i una no | Dos camins i un d'ells trencat |
+
+`ping 192.168.30.1 source 192.168.10.1` prova **amb l'adreça de la LAN**. Sense `source`, surt amb la de la interfície WAN, i pot funcionar encara que els usuaris no hi arribin perquè falta la ruta de tornada.
+
+## Exercicis resolts
+
+??? example "1. La ruta que falta"
+    R1 té la LAN 192.168.10.0/24 i R2, la 192.168.20.0/24; enllaç 10.0.0.0/30 (R1 .1, R2 .2). R1 té `ip route 192.168.20.0 255.255.255.0 10.0.0.2`. Des del PC de R1, el ping a la LAN de R2 falla. R1 sí que arriba a 192.168.20.1. Per què?
+
+    R2 no té ruta cap a 192.168.10.0/24. Quan R1 fa ping, l'origen és 10.0.0.1, que R2 coneix perquè hi està connectat; quan el fa el PC, la resposta no sap tornar. Solució: a R2, `ip route 192.168.10.0 255.255.255.0 10.0.0.1`. **L'encaminament s'ha de configurar en els dos sentits.**
+
+??? example "2. Escriure una ACL"
+    Els convidats (192.168.50.0/24) han de tenir DNS amb 192.168.20.11 i navegar per Internet, però no arribar a cap altra xarxa interna.
+
+    ```text
+    ip access-list extended CONVIDATS-IN
+     permit udp any any eq bootps
+     permit udp 192.168.50.0 0.0.0.255 host 192.168.20.11 eq domain
+     permit tcp 192.168.50.0 0.0.0.255 host 192.168.20.11 eq domain
+     deny   ip 192.168.50.0 0.0.0.255 10.0.0.0 0.255.255.255 log
+     deny   ip 192.168.50.0 0.0.0.255 172.16.0.0 0.15.255.255 log
+     deny   ip 192.168.50.0 0.0.0.255 192.168.0.0 0.0.255.255 log
+     permit tcp 192.168.50.0 0.0.0.255 any eq 80
+     permit tcp 192.168.50.0 0.0.0.255 any eq 443
+     permit udp 192.168.50.0 0.0.0.255 any eq 443
+    ```
+
+    S'aplica a l'entrada de la interfície dels convidats. L'excepció del DNS va **abans** de les negacions. UDP 443 és HTTP/3. La primera línia deixa passar el DHCP: el client encara no té adreça.
+
+??? example "3. Màscares comodí"
+    Quina línia selecciona 192.168.16.0–192.168.31.255? I només les adreces parelles de 192.168.10.0/24?
+
+    `192.168.16.0 0.0.15.255` (un /20: 255 − 240 = 15). Les parelles: `192.168.10.0 0.0.0.254`, perquè l'únic bit que es comprova de l'últim octet és el darrer.
+
 ## Per repassar
 
 ??? question "1. Quina diferència hi ha entre la distància administrativa i la mètrica?"

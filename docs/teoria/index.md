@@ -5,7 +5,7 @@ Aquesta secció desenvolupa els **continguts oficials** del mòdul 0370 *Planifi
 - **Teoria del currículum** (aquesta secció): conceptes, estàndards i protocols, amb exemples de sintaxi de Cisco IOS (la referència de la certificació CCNA) i de Linux. Serveix per estudiar i per preparar les proves.
 - **Guia del laboratori** (secció següent del menú): com es fa tot això amb els equips i el programari de l'aula, activitat per activitat.
 
-Cada pàgina comença indicant el resultat d'aprenentatge (RA) que treballa i, al final, té un apartat de **complements** per als criteris d'avaluació que el currículum demana però que no apareixen a la llista de continguts (per exemple, STP, OSPF o SNMP), i unes preguntes per repassar.
+Cada pàgina comença indicant el resultat d'aprenentatge (RA) que treballa i, al final, té un apartat de **complements** per als criteris d'avaluació que el currículum demana però que no apareixen a la llista de continguts (per exemple, STP, OSPF o SNMP), un **aprofundiment** amb casos i captures reals, **exercicis resolts** i unes preguntes per repassar.
 
 | Bloc de continguts | Resultat d'aprenentatge |
 | --- | --- |

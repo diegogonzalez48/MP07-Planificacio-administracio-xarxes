@@ -365,6 +365,130 @@ R1# show ip ospf database
 
 **OSPFv3** (IPv6) funciona igual, però s'activa a la interfície (`ipv6 ospf 1 area 0`), fa servir les adreces d'enllaç local per a les adjacències i les multidifusions ff02::5 i ff02::6.
 
+## Aprofundiment
+
+### OSPF i RIP davant de la mateixa xarxa
+
+Tres encaminadors en triangle. L'enllaç directe R1–R3 és **lent** (cost OSPF 100); els altres dos, ràpids (cost 10). Cada un té una LAN amb cost 10.
+
+```text
+        10.0.12.0/30            10.0.23.0/30
+  R1 ───── cost 10 ───── R2 ───── cost 10 ───── R3
+  │                                              │
+  └───────────── cost 100 · 10.0.13.0/30 ────────┘
+ LAN 192.168.10.0/24    192.168.20.0/24    192.168.30.0/24
+```
+
+Els resultats següents són d'un laboratori real amb **FRRouting** (la sortida és molt semblant a la de l'IOS). Taula de R1 amb **OSPF**:
+
+```text
+O>* 10.0.23.0/30     [110/20]  via 10.0.12.2, a12
+O>* 192.168.20.0/24  [110/20]  via 10.0.12.2, a12
+O>* 192.168.30.0/24  [110/30]  via 10.0.12.2, a12      ← per R2: 10 + 10 + 10
+```
+
+I amb **RIP**:
+
+```text
+R>* 192.168.20.0/24  [120/2]   via 10.0.12.2, a12
+R>* 192.168.30.0/24  [120/2]   via 10.0.13.2, a13      ← directe, per l'enllaç lent
+```
+
+La mateixa xarxa i dues decisions diferents. OSPF fa dos salts ràpids; RIP en fa un de lent, perquè **només compta salts**. (FRR comença a comptar per 1 a la mateixa xarxa; per això surt un 2 on l'IOS mostraria un 1.)
+
+### Què passa quan cau un enllaç
+
+Es talla R2–R3 i tres segons després es torna a mirar:
+
+```text
+R1:  O>* 192.168.30.0/24  [110/110]  via 10.0.13.2, a13     ← 100 + 10
+R2:  O>* 192.168.30.0/24  [110/120]  via 10.0.12.1, a21     ← 10 + 100 + 10
+```
+
+Seqüència: la interfície cau → R2 i R3 generen un **LSA** nou → s'inunda per tota l'àrea → cada encaminador actualitza la seva còpia de la base de dades i **torna a executar Dijkstra** → taula nova. Ningú no ha hagut d'esperar cap temporitzador, perquè la interfície ha caigut.
+
+Si l'avaria no fa caure la interfície (un commutador entremig, per exemple), cal esperar l'**interval Dead**: 40 segons per defecte a Ethernet. Per això s'escurcen els temporitzadors o es fa servir **BFD**.
+
+Amb RIP, si no cau la interfície, la ruta no es dona per perduda fins als **180 segons**.
+
+### Dijkstra a mà
+
+R1 coneix tot el mapa i calcula els camins més curts:
+
+| Pas | Node fixat | Cost a R2 | Cost a R3 |
+| --- | --- | --- | --- |
+| Inici | R1 (0) | 10 | 100 |
+| 1 | R2 (10) | **10** | min(100, 10 + 10) = 20 |
+| 2 | R3 (20) | 10 | **20** |
+
+A R3 s'hi arriba amb 20; amb el cost de la seva LAN (10), 30: el valor de la taula. El cost es compta a la interfície de **sortida** de cada salt: si els dos extrems d'un enllaç tenen costos diferents, l'anada i la tornada poden anar per camins diferents.
+
+### La formació del veïnatge
+
+```text
+Down → Init → 2-Way → ExStart → Exchange → Loading → Full
+```
+
+| Estat | Què ha passat |
+| --- | --- |
+| Init | He rebut el seu Hello, però encara no hi surto jo |
+| 2-Way | Ens hem vist mútuament; a Ethernet, s'elegeixen DR i BDR |
+| ExStart / Exchange | S'acorda qui comença i s'intercanvien els índexs de la base de dades |
+| Loading | Es demanen els LSA que falten |
+| Full | Bases de dades idèntiques |
+
+En una xarxa amb cinc encaminadors, dos que no són ni DR ni BDR es queden a **2-Way**, i és **correcte**. Només és una avaria si s'hi queden dos veïns que haurien de ser Full.
+
+Sortida real de la interfície, amb els valors que han de coincidir als dos extrems (Hello, Dead, àrea i màscara):
+
+```text
+Network Type BROADCAST, Cost: 10
+Designated Router (ID) 2.2.2.2    Backup Designated Router (ID) 1.1.1.1
+Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+```
+
+El DR **no és preemptiu**: si s'afegeix un encaminador amb més prioritat, no agafa el paper fins que cau l'actual. Entre dos equips no aporta res; per això es configura `ip ospf network point-to-point`.
+
+### VLSM: un cas complet
+
+Bloc `10.60.4.0/22` per a 300, 120, 60 i 25 equips, i dos enllaços. Es comença **sempre per la més gran**:
+
+| Necessitat | Prefix | Adreces útils | Xarxa | Difusió |
+| --- | --- | --- | --- | --- |
+| 300 | /23 | 510 | 10.60.4.0 | 10.60.5.255 |
+| 120 | /25 | 126 | 10.60.6.0 | 10.60.6.127 |
+| 60 | /26 | 62 | 10.60.6.128 | 10.60.6.191 |
+| 25 | /27 | 30 | 10.60.6.192 | 10.60.6.223 |
+| Enllaç 1 | /30 | 2 | 10.60.6.224 | 10.60.6.227 |
+| Enllaç 2 | /30 | 2 | 10.60.6.228 | 10.60.6.231 |
+
+Queden lliures de la 10.60.6.232 a la 10.60.7.255. Comprovació: cada xarxa ha de començar en un múltiple de la seva mida. Cap a la resta de la xarxa s'anuncia una sola ruta, `10.60.4.0/22`.
+
+La subxarxa de 60 equips té 62 adreces: hi cap, però sense marge. En un projecte real convé preguntar quant creixerà.
+
+### El perill de resumir massa
+
+R1 anuncia `10.60.4.0/22` i té una ruta per defecte cap a R2. Arriba un paquet per a 10.60.7.50, que **no existeix**: R1 no el troba, l'envia per la ruta per defecte a R2, i R2, que té el resum, el torna a R1. Fa voltes fins que s'esgota el TTL.
+
+Solució: una **ruta de descart** pel resum, `ip route 10.60.4.0 255.255.252.0 null0`. Les subxarxes reals tenen un prefix més llarg i guanyen; la resta es descarta.
+
+## Exercicis resolts
+
+??? example "1. Càlcul de costos"
+    Referència de 10 000 Mbit/s. Camí A: un enllaç d'1 Gbit/s i un de 100 Mbit/s. Camí B: tres enllaços d'1 Gbit/s. LAN de destí a 1 Gbit/s. Quin tria OSPF? I amb la referència per defecte?
+
+    A: 10 + 100 + 10 = 120. B: 10 + 10 + 10 + 10 = **40**, guanya B. Amb la referència de 100: A: 1 + 1 + 1 = **3**; B: 1 + 1 + 1 + 1 = 4, i guanyaria A, **el pitjor**. És el motiu per canviar la referència, i a tots els encaminadors.
+
+??? example "2. Resumir amb cura"
+    Quin és el resum mínim de 10.4.12.0/24, 10.4.13.0/24 i 10.4.14.0/23?
+
+    12 a 15 són quatre /24 seguides que comencen en un múltiple de 4: **10.4.12.0/22**, exacte. Si només hi hagués 13, 14 i 15, el mateix /22 inclouria també la 12, que no és nostra.
+
+??? example "3. Veïns encallats"
+    `show ip ospf neighbor` mostra `EXSTART` durant minuts. El ping funciona. Causa?
+
+    MTU diferent als dos extrems: els Hello són petits i passen, però els paquets de la base de dades no. Comprovació: `show ip interface` als dos costats, o ping amb mida 1500 i el bit *no fragmentar*. Solució: igualar l'MTU. `ip ospf mtu-ignore` amaga el símptoma.
+
 ## Per repassar
 
 ??? question "1. Quina diferència hi ha entre un protocol encaminat i un d'encaminament?"

@@ -290,6 +290,114 @@ Evolució posterior:
 
 A Europa moltes xarxes 3G s'han apagat o s'estan apagant per reaprofitar-ne l'espectre per a 4G i 5G.
 
+## Aprofundiment
+
+### La taula de traduccions, de debò
+
+Dos equips interns, `.20` i `.21`, obren alhora una connexió cap a `203.0.113.80`, **tots dos amb el port d'origen 51000**. L'encaminador (Linux amb nftables) té l'adreça pública `203.0.113.2`. Sortida real de `conntrack -L`, resumida:
+
+```text
+src=192.168.10.20 dst=203.0.113.80 sport=51000 dport=80  |  src=203.0.113.80 dst=203.0.113.2 sport=80 dport=51000
+src=192.168.10.21 dst=203.0.113.80 sport=51000 dport=80  |  src=203.0.113.80 dst=203.0.113.2 sport=80 dport=42327
+```
+
+Cada línia té dues meitats: el que surt i **la resposta que s'espera**. El primer equip conserva el port; per al segon, el 51000 ja estava ocupat i l'encaminador li ha posat el **42327**. El servidor ho veu així:
+
+```text
+connexió de 203.0.113.2, port 51000
+connexió de 203.0.113.2, port 42327
+```
+
+Per al servidor són el mateix equip. Per saber qui era, cal el registre de l'encaminador **amb l'hora i el port**: només amb l'adreça pública no n'hi ha prou.
+
+El mateix cas amb la terminologia de Cisco:
+
+| *Inside local* | *Inside global* | *Outside* (local i global) |
+| --- | --- | --- |
+| 192.168.10.20:51000 | 203.0.113.2:51000 | 203.0.113.80:80 |
+| 192.168.10.21:51000 | 203.0.113.2:42327 | 203.0.113.80:80 |
+
+### Un port reenviat, vist per dins
+
+Des de fora es demana `203.0.113.2:8080` i respon el servidor intern `192.168.10.20:80`:
+
+```text
+src=203.0.113.80 dst=203.0.113.2 sport=39098 dport=8080  |  src=192.168.10.20 dst=203.0.113.80 sport=80 dport=39098
+```
+
+Es canvia la **destinació**, no l'origen: el servidor intern veu l'adreça real del client (`203.0.113.80`), i això permet registrar-la i filtrar-la. L'ordre intern també importa: el canvi de destinació es fa **abans** d'encaminar i filtrar, i per això la regla del tallafoc de Linux ha de permetre l'adreça **interna** i el port 80, no el 8080.
+
+### Per què falla el «loopback» de NAT
+
+Un PC intern (`.30`) demana `203.0.113.2:8080`:
+
+1. L'encaminador canvia la destinació per `192.168.10.20:80` i l'envia a la LAN.
+2. El servidor veu que el client és `.30`, de la **seva mateixa xarxa**, i li respon directament.
+3. El PC rep una resposta de `192.168.10.20`, quan esperava `203.0.113.2`, i la descarta.
+
+Per arreglar-ho cal traduir **també l'origen** en aquest cas, i fer passar la resposta per l'encaminador. La solució neta és que el **DNS intern** doni l'adreça privada.
+
+### Quants usuaris caben darrere d'una adreça?
+
+Una adreça té uns 64 000 ports útils per protocol i, cap a **cada** destinació, cada connexió en necessita un. Amb 300 connexions simultànies per equip, 200 equips en fan 60 000. Com que un port es pot reutilitzar cap a destinacions diferents, el límit real sol ser la **memòria de la taula** i els temps d'expiració, no els ports.
+
+Senyals d'esgotament: pàgines que carreguen a mitges i falles intermitents que desapareixen de nit. Es mira `show ip nat statistics` i el nombre d'entrades. Un sol equip amb milers de connexions sol ser programari maliciós o P2P.
+
+### L'MTU i les línies d'accés
+
+Molts accessos de fibra i xDSL fan servir **PPPoE**, que afegeix 8 bytes: l'MTU baixa a **1492** i la MSS, a **1452**. Si l'encaminador no ho ajusta i algú bloqueja els avisos ICMP, passa una avaria molt característica: el ping funciona, les pàgines petites també, i **les grans es queden penjades**.
+
+```text
+R1(config)# interface dialer1
+R1(config-if)#  ip mtu 1492
+R1(config-if)#  ip tcp adjust-mss 1452
+```
+
+Prova: `ping -M do -s 1464 equip` a Linux o `ping -f -l 1464 equip` a Windows (1464 + 28 = 1492) ha de funcionar, i amb 1465 ha de fallar.
+
+### Triar l'accés d'una seu
+
+| Necessitat | Què mirar | Tecnologia habitual avui |
+| --- | --- | --- |
+| Oficina petita | Preu, IP fixa si cal | Fibra (GPON o XGS-PON) |
+| Seu amb serveis publicats | **Pujada**, SLA, IP fixa, resposta davant d'avaries | Fibra dedicada o fibra simètrica amb SLA |
+| Zona rural | Cobertura i latència | 4G/5G fix, satèl·lit d'òrbita baixa |
+| Línia de reserva | Que **no comparteixi** traçat ni operador | 4G/5G |
+| Unir seus | Xifratge i encaminament | VPN per Internet o SD-WAN |
+
+Els noms antics que demana el currículum continuen explicant conceptes vius: RDSI és commutació de **circuits**, Frame Relay és commutació de **paquets amb circuits virtuals** (com després MPLS), i ADSL mostra què és una línia **asimètrica** i dependent de la distància.
+
+## Exercicis resolts
+
+??? example "1. Configuració completa"
+    LAN 192.168.10.0/24 a G0/0; WAN 203.0.113.2/29 a G0/1, passarel·la .1. Tots han de navegar per PAT; el servidor .10 ha de publicar HTTPS a la mateixa adreça i el servidor .25, tenir la 203.0.113.5 en exclusiva.
+
+    ```text
+    interface g0/0
+     ip address 192.168.10.1 255.255.255.0
+     ip nat inside
+    interface g0/1
+     ip address 203.0.113.2 255.255.255.248
+     ip nat outside
+    ip route 0.0.0.0 0.0.0.0 203.0.113.1
+    access-list 1 permit 192.168.10.0 0.0.0.255
+    ip nat inside source list 1 interface g0/1 overload
+    ip nat inside source static tcp 192.168.10.10 443 203.0.113.2 443
+    ip nat inside source static 192.168.10.25 203.0.113.5
+    ```
+
+    El .25 surt sempre amb la .5, perquè la traducció estàtica té preferència. Amb un NAT estàtic complet, **tots** els ports del .25 queden exposats: cal una ACL.
+
+??? example "2. Llegir una traducció"
+    `tcp 203.0.113.2:1025  192.168.10.33:51844  198.51.100.7:443  198.51.100.7:443`. Qui és el client i què fa?
+
+    Les columnes de l'IOS són *inside global, inside local, outside local* i *outside global*. El PC **192.168.10.33** té una connexió HTTPS amb 198.51.100.7, que el veu com a 203.0.113.2 i port 1025.
+
+??? example "3. Doble NAT"
+    La WAN de l'encaminador té l'adreça 100.72.15.8 i els ports reenviats no funcionen. Per què?
+
+    100.64.0.0/10 és l'espai compartit dels operadors: hi ha **CGNAT**. L'adreça pública és de l'operador i la comparteixen diversos clients. Opcions: demanar una IP pública, publicar el servei per IPv6 o fer servir un túnel sortint cap a un servidor amb adreça pública.
+
 ## Per repassar
 
 ??? question "1. Quina diferència hi ha entre inside local i inside global?"
