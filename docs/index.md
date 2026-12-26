@@ -60,3 +60,6 @@ Els apunts tenen dues parts:
   entre cada **criteri d'avaluació** i l'apartat on es treballa.
 - Les ordres de Cisco IOS es poden provar a Packet Tracer abans de fer-les a l'equip real.
 - Per ampliar: els capítols de NetAcad indicats a la [bibliografia](bibliografia.md).
+
+!!! note "Llicència i autoria"
+    Material docent de Diego González (curs 2026-27), amb llicència [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca). Les marques són dels seus propietaris. Els textos oficials del currículum (resultats d'aprenentatge, criteris i títols dels continguts) són de la Generalitat de Catalunya.
