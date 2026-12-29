@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">No hi ha xarxa: per on començo?</title>
+<desc id="d">Cinc comprovacions en ordre: enllaç, adreça IP, passarel·la, adreça d&#x27;Internet i noms. La primera que falla indica on és l&#x27;avaria i quina ordre cal mirar.</desc>
+<defs><marker id="f00695c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00695c"/></marker><marker id="fb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker></defs>
+<rect x="1" y="1" width="798" height="798" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">No hi ha xarxa: per on començo?</text>
+<text x="28" y="66" font-size="15" fill="#48606a" text-anchor="start" font-weight="400">Comença per dalt i para&#x27;t al primer «no». Allà és l&#x27;avaria.</text>
+<rect x="28" y="86" width="326" height="78" rx="12" fill="#e0f2f0" stroke="#00695c" stroke-width="2"/>
+<circle cx="56" cy="125" r="13" fill="#00695c"/>
+<text x="56" y="130" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<text x="82" y="119" font-size="16" fill="#17313a" text-anchor="start" font-weight="700">Hi ha enllaç?</text>
+<text x="82" y="143" font-size="14" fill="#48606a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">LED encès, ip link</text>
+<polyline points="354,125 436,125" fill="none" stroke="#b3261e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#fb3261e)"/>
+<rect x="374.0" y="113.1" width="32" height="23.8" rx="6" fill="#ffffff" stroke="#b3261e" stroke-width="1.2"/>
+<text x="390" y="129.9" font-size="14" fill="#b3261e" text-anchor="middle" font-weight="600">No</text>
+<rect x="438" y="82" width="334" height="88" rx="12" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.5"/>
+<text x="454" y="106" font-size="15" fill="#b3261e" text-anchor="start" font-weight="700">Cable, port o targeta</text>
+<text x="454" y="129" font-size="14" fill="#17313a" text-anchor="start" font-weight="600" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">show interfaces status</text>
+<text x="454" y="153" font-size="14" fill="#48606a" text-anchor="start" font-weight="400">Port apagat o err-disabled?</text>
+<polyline points="191,164 191,206" fill="none" stroke="#00695c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f00695c)"/>
+<rect x="175.0" y="171.1" width="32" height="23.8" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.2"/>
+<text x="191" y="187.9" font-size="14" fill="#00695c" text-anchor="middle" font-weight="600">Sí</text>
+<rect x="28" y="208" width="326" height="78" rx="12" fill="#e0f2f0" stroke="#00695c" stroke-width="2"/>
+<circle cx="56" cy="247" r="13" fill="#00695c"/>
+<text x="56" y="252" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">2</text>
+<text x="82" y="241" font-size="16" fill="#17313a" text-anchor="start" font-weight="700">Tinc una IP correcta?</text>
+<text x="82" y="265" font-size="14" fill="#48606a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">ip a  ·  ipconfig</text>
+<polyline points="354,247 436,247" fill="none" stroke="#b3261e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#fb3261e)"/>
+<rect x="374.0" y="235.1" width="32" height="23.8" rx="6" fill="#ffffff" stroke="#b3261e" stroke-width="1.2"/>
+<text x="390" y="251.9" font-size="14" fill="#b3261e" text-anchor="middle" font-weight="600">No</text>
+<rect x="438" y="204" width="334" height="88" rx="12" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.5"/>
+<text x="454" y="228" font-size="15" fill="#b3261e" text-anchor="start" font-weight="700">DHCP o VLAN del port</text>
+<text x="454" y="251" font-size="14" fill="#17313a" text-anchor="start" font-weight="600" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">show vlan brief</text>
+<text x="454" y="275" font-size="14" fill="#48606a" text-anchor="start" font-weight="400">169.254.x.x = cap DHCP ha respost</text>
+<polyline points="191,286 191,328" fill="none" stroke="#00695c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f00695c)"/>
+<rect x="175.0" y="293.1" width="32" height="23.8" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.2"/>
+<text x="191" y="309.9" font-size="14" fill="#00695c" text-anchor="middle" font-weight="600">Sí</text>
+<rect x="28" y="330" width="326" height="78" rx="12" fill="#e0f2f0" stroke="#00695c" stroke-width="2"/>
+<circle cx="56" cy="369" r="13" fill="#00695c"/>
+<text x="56" y="374" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">3</text>
+<text x="82" y="363" font-size="16" fill="#17313a" text-anchor="start" font-weight="700">Arribo a la passarel·la?</text>
+<text x="82" y="387" font-size="14" fill="#48606a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">ping 192.168.10.1</text>
+<polyline points="354,369 436,369" fill="none" stroke="#b3261e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#fb3261e)"/>
+<rect x="374.0" y="357.1" width="32" height="23.8" rx="6" fill="#ffffff" stroke="#b3261e" stroke-width="1.2"/>
+<text x="390" y="373.9" font-size="14" fill="#b3261e" text-anchor="middle" font-weight="600">No</text>
+<rect x="438" y="326" width="334" height="88" rx="12" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.5"/>
+<text x="454" y="350" font-size="15" fill="#b3261e" text-anchor="start" font-weight="700">VLAN, troncal o màscara</text>
+<text x="454" y="373" font-size="14" fill="#17313a" text-anchor="start" font-weight="600" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">show interfaces trunk</text>
+<text x="454" y="397" font-size="14" fill="#48606a" text-anchor="start" font-weight="400">Hi ha ARP? Mira-ho amb ip neigh</text>
+<polyline points="191,408 191,450" fill="none" stroke="#00695c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f00695c)"/>
+<rect x="175.0" y="415.1" width="32" height="23.8" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.2"/>
+<text x="191" y="431.9" font-size="14" fill="#00695c" text-anchor="middle" font-weight="600">Sí</text>
+<rect x="28" y="452" width="326" height="78" rx="12" fill="#e0f2f0" stroke="#00695c" stroke-width="2"/>
+<circle cx="56" cy="491" r="13" fill="#00695c"/>
+<text x="56" y="496" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">4</text>
+<text x="82" y="485" font-size="16" fill="#17313a" text-anchor="start" font-weight="700">Arribo a Internet per IP?</text>
+<text x="82" y="509" font-size="14" fill="#48606a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">ping 1.1.1.1</text>
+<polyline points="354,491 436,491" fill="none" stroke="#b3261e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#fb3261e)"/>
+<rect x="374.0" y="479.1" width="32" height="23.8" rx="6" fill="#ffffff" stroke="#b3261e" stroke-width="1.2"/>
+<text x="390" y="495.9" font-size="14" fill="#b3261e" text-anchor="middle" font-weight="600">No</text>
+<rect x="438" y="448" width="334" height="88" rx="12" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.5"/>
+<text x="454" y="472" font-size="15" fill="#b3261e" text-anchor="start" font-weight="700">Ruta per defecte, NAT o ACL</text>
+<text x="454" y="495" font-size="14" fill="#17313a" text-anchor="start" font-weight="600" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">show ip route</text>
+<text x="454" y="519" font-size="14" fill="#48606a" text-anchor="start" font-weight="400">I també show ip nat translations</text>
+<polyline points="191,530 191,572" fill="none" stroke="#00695c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f00695c)"/>
+<rect x="175.0" y="537.1" width="32" height="23.8" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.2"/>
+<text x="191" y="553.9" font-size="14" fill="#00695c" text-anchor="middle" font-weight="600">Sí</text>
+<rect x="28" y="574" width="326" height="78" rx="12" fill="#e0f2f0" stroke="#00695c" stroke-width="2"/>
+<circle cx="56" cy="613" r="13" fill="#00695c"/>
+<text x="56" y="618" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">5</text>
+<text x="82" y="607" font-size="16" fill="#17313a" text-anchor="start" font-weight="700">Es resolen els noms?</text>
+<text x="82" y="631" font-size="14" fill="#48606a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">nslookup example.com</text>
+<polyline points="354,613 436,613" fill="none" stroke="#b3261e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#fb3261e)"/>
+<rect x="374.0" y="601.1" width="32" height="23.8" rx="6" fill="#ffffff" stroke="#b3261e" stroke-width="1.2"/>
+<text x="390" y="617.9" font-size="14" fill="#b3261e" text-anchor="middle" font-weight="600">No</text>
+<rect x="438" y="570" width="334" height="88" rx="12" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.5"/>
+<text x="454" y="594" font-size="15" fill="#b3261e" text-anchor="start" font-weight="700">Servidor DNS</text>
+<text x="454" y="617" font-size="14" fill="#17313a" text-anchor="start" font-weight="600" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">resolvectl status</text>
+<text x="454" y="641" font-size="14" fill="#48606a" text-anchor="start" font-weight="400">Prova un altre: nslookup nom 1.1.1.1</text>
+<polyline points="191,652 191,694" fill="none" stroke="#00695c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f00695c)"/>
+<rect x="175.0" y="659.1" width="32" height="23.8" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.2"/>
+<text x="191" y="675.9" font-size="14" fill="#00695c" text-anchor="middle" font-weight="600">Sí</text>
+<rect x="28" y="696" width="326" height="62" rx="12" fill="#f1f5f6" stroke="#48606a" stroke-width="2"/>
+<text x="191" y="722" font-size="16" fill="#17313a" text-anchor="middle" font-weight="700">La xarxa funciona</text>
+<text x="191" y="744" font-size="14" fill="#48606a" text-anchor="middle" font-weight="400">Mira el servei o el seu tallafoc</text>
+<text x="454" y="716" font-size="14" fill="#48606a" text-anchor="start" font-weight="400">Compte: un equip pot no respondre</text>
+<text x="454" y="736" font-size="14" fill="#48606a" text-anchor="start" font-weight="400">al ping perquè un tallafoc el bloqueja.</text>
+</svg>

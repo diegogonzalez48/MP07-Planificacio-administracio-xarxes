@@ -123,11 +123,16 @@ R1# show ip dhcp binding
 Les peticions DHCP són difusions i un encaminador no les reenvia. Si el servidor DHCP és en una altra xarxa, la interfície de l'encaminador que dona a la LAN dels clients les reenvia en unicast al servidor:
 
 ```text
-R1(config)# interface GigabitEthernet0/0.20
-R1(config-subif)# ip helper-address 192.168.10.5     ! adreça del servidor DHCP, no un DNS públic
+R1(config)# interface GigabitEthernet0/0.10
+R1(config-subif)# ip helper-address 192.168.20.11   ! adreça del servidor DHCP, no un DNS públic
 ```
 
 Cal que el servidor tingui un àmbit per a cada xarxa i una ruta de tornada cap a totes.
+
+<figure markdown="span">
+  [![Els quatre missatges DHCP entre el client, l'encaminador que fa de relay i el servidor d'una altra xarxa](assets/images/dhcp-relay.svg){ width="800" loading=lazy }](assets/images/dhcp-relay.svg)
+  <figcaption>Les difusions del client (línia discontínua) s'aturen a R1, que les reenvia al servidor.</figcaption>
+</figure>
 
 ## 9. Llistes de control d'accés (ACL)
 
@@ -138,25 +143,25 @@ Una ACL és una llista ordenada de regles `permit` o `deny`. L'encaminador les l
 | Estàndard | 1–99, 1300–1999 | Adreça d'origen (capa 3) | A prop del destí |
 | Ampliada | 100–199, 2000–2699 | Origen, destí, protocol i ports (capes 3 i 4) | A prop de l'origen |
 
-**Màscara comodí (wildcard).** És la resta 255.255.255.255 menys la màscara de xarxa. Un /24 té comodí 0.0.0.255; `host 192.168.4.2` equival a 192.168.4.2 0.0.0.0; `any` equival a 0.0.0.0 255.255.255.255.
+**Màscara comodí (wildcard).** És la resta 255.255.255.255 menys la màscara de xarxa. Un /24 té comodí 0.0.0.255; `host 192.168.10.2` equival a 192.168.10.2 0.0.0.0; `any` equival a 0.0.0.0 255.255.255.255.
 
 Exemple estàndard: bloquejar un equip i permetre la resta de la seva xarxa. L'ordre importa: si el `permit` de la xarxa anés primer, el `deny` no s'aplicaria mai.
 
 ```text
 R1(config)# ip access-list standard VLAN10-IN
-R1(config-std-nacl)# deny host 192.168.4.2
-R1(config-std-nacl)# permit 192.168.4.0 0.0.0.255
-R1(config)# interface GigabitEthernet0/0/0.10
+R1(config-std-nacl)# deny host 192.168.10.2
+R1(config-std-nacl)# permit 192.168.10.0 0.0.0.255
+R1(config)# interface GigabitEthernet0/0.10
 R1(config-subif)# ip access-group VLAN10-IN in
 ```
 
-Exemple ampliat: impedir que 192.168.4.2 arribi a la xarxa 10.0.0.0/8 sense tallar-li la sortida a Internet.
+Exemple ampliat: impedir que 192.168.10.2 arribi a la VLAN de servidors (192.168.20.0/24) sense tallar-li la sortida a Internet.
 
 ```text
 R1(config)# ip access-list extended BLOC-10
-R1(config-ext-nacl)# deny ip host 192.168.4.2 10.0.0.0 0.255.255.255
+R1(config-ext-nacl)# deny ip host 192.168.10.2 192.168.20.0 0.0.0.255
 R1(config-ext-nacl)# permit ip any any
-R1(config)# interface GigabitEthernet0/0/0.10
+R1(config)# interface GigabitEthernet0/0.10
 R1(config-subif)# ip access-group BLOC-10 in
 R1# show access-lists
 ```

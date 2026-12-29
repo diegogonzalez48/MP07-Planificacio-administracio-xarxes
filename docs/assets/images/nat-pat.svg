@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 590" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">NAT: molts equips, una sola adreça pública</title>
+<desc id="d">Dos equips amb el mateix port d&#x27;origen 51000 surten amb l&#x27;adreça pública 203.0.113.2 i ports diferents, 51000 i 1024. El port 443 de l&#x27;adreça pública es reenvia al servidor intern 192.168.10.10.</desc>
+<defs></defs>
+<rect x="1" y="1" width="798" height="588" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">NAT: molts equips, una sola adreça pública</text>
+<rect x="28" y="62" width="262" height="268" rx="12" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.6"/>
+<text x="42" y="85" font-size="15" fill="#0b57a4" text-anchor="start" font-weight="700">Dins (inside)</text>
+<rect x="510" y="62" width="262" height="268" rx="12" fill="#fdeedd" stroke="#a34700" stroke-width="1.6"/>
+<text x="524" y="85" font-size="15" fill="#a34700" text-anchor="start" font-weight="700">Fora (outside)</text>
+<polyline points="262,130 330,130 374,182" fill="none" stroke="#0b57a4" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="262,206 372,206" fill="none" stroke="#0b57a4" stroke-width="3" stroke-linejoin="round" stroke-dasharray="10 4"/>
+<polyline points="262,282 330,282 374,228" fill="none" stroke="#6a3d9a" stroke-width="3" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<polyline points="428,206 560,206" fill="none" stroke="#a34700" stroke-width="3" stroke-linejoin="round"/>
+<rect x="46" y="113" width="40" height="27" rx="3" fill="#0b57a4"/><rect x="50" y="117" width="32" height="19" fill="#fff"/><path d="M62 140h8v5h7v4h-22v-4h7z" fill="#0b57a4"/>
+<text x="100" y="126" font-size="14" fill="#17313a" text-anchor="start" font-weight="700">PC A</text>
+<text x="100" y="145" font-size="14" fill="#17313a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">192.168.10.20</text>
+<rect x="258" y="126" width="8" height="8" fill="#0b57a4"/>
+<rect x="46" y="189" width="40" height="27" rx="3" fill="#0b57a4"/><rect x="50" y="193" width="32" height="19" fill="#fff"/><path d="M62 216h8v5h7v4h-22v-4h7z" fill="#0b57a4"/>
+<text x="100" y="202" font-size="14" fill="#17313a" text-anchor="start" font-weight="700">PC B</text>
+<text x="100" y="221" font-size="14" fill="#17313a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">192.168.10.21</text>
+<rect x="258" y="202" width="8" height="8" fill="#0b57a4"/>
+<rect x="44" y="260" width="44" height="13" rx="2.5" fill="#6a3d9a"/><circle cx="80" cy="266.5" r="2.4" fill="#fff"/><rect x="50" y="265.2" width="16" height="2.6" fill="#fff"/>
+<rect x="44" y="275" width="44" height="13" rx="2.5" fill="#6a3d9a"/><circle cx="80" cy="281.5" r="2.4" fill="#fff"/><rect x="50" y="280.2" width="16" height="2.6" fill="#fff"/>
+<rect x="44" y="290" width="44" height="13" rx="2.5" fill="#6a3d9a"/><circle cx="80" cy="296.5" r="2.4" fill="#fff"/><rect x="50" y="295.2" width="16" height="2.6" fill="#fff"/>
+<text x="100" y="278" font-size="14" fill="#17313a" text-anchor="start" font-weight="700">Servidor web</text>
+<text x="100" y="297" font-size="14" fill="#17313a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">192.168.10.10</text>
+<rect x="258" y="278" width="8" height="8" fill="#6a3d9a"/>
+<circle cx="400" cy="206" r="27" fill="#00695c"/><g stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M383 201h12m-5-5l5 5l-5 5M417 211h-12m5-5l-5 5l5 5"/><path d="M405 200v-11m-5 5l5-5l5 5M395 212v11m-5-5l5 5l5-5"/></g>
+<text x="400" y="256" font-size="16" fill="#17313a" text-anchor="middle" font-weight="700">R1</text>
+<text x="400" y="100" font-size="14" fill="#48606a" text-anchor="middle" font-weight="400">Adreça pública</text>
+<rect x="341.0" y="113.25" width="118" height="25.5" rx="6" fill="#ffffff" stroke="#a34700" stroke-width="1.2"/>
+<text x="400" y="131.25" font-size="15" fill="#a34700" text-anchor="middle" font-weight="600" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">203.0.113.2</text>
+<path d="M570 224a15 15 0 0 1 1-30a22 22 0 0 1 41-6a17 17 0 0 1 25 14a11 11 0 0 1 1 22z" fill="#f1f5f6" stroke="#48606a" stroke-width="2.2"/>
+<text x="602" y="212" font-size="13" fill="#17313a" text-anchor="middle" font-weight="600">Internet</text>
+<polyline points="646,206 694,206" fill="none" stroke="#a34700" stroke-width="3" stroke-linejoin="round"/>
+<rect x="698" y="184" width="44" height="13" rx="2.5" fill="#a34700"/><circle cx="734" cy="190.5" r="2.4" fill="#fff"/><rect x="704" y="189.2" width="16" height="2.6" fill="#fff"/>
+<rect x="698" y="199" width="44" height="13" rx="2.5" fill="#a34700"/><circle cx="734" cy="205.5" r="2.4" fill="#fff"/><rect x="704" y="204.2" width="16" height="2.6" fill="#fff"/>
+<rect x="698" y="214" width="44" height="13" rx="2.5" fill="#a34700"/><circle cx="734" cy="220.5" r="2.4" fill="#fff"/><rect x="704" y="219.2" width="16" height="2.6" fill="#fff"/>
+<text x="764" y="256" font-size="13" fill="#17313a" text-anchor="end" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">198.51.100.80</text>
+<text x="28" y="362" font-size="16" fill="#00695c" text-anchor="start" font-weight="700">La taula de R1, que fa la traducció</text>
+<text x="40" y="390" font-size="14" fill="#48606a" text-anchor="start" font-weight="600">Adreça i port de dins</text>
+<text x="268" y="390" font-size="14" fill="#48606a" text-anchor="start" font-weight="600">Adreça i port de fora</text>
+<text x="484" y="390" font-size="14" fill="#48606a" text-anchor="start" font-weight="600">Qui comença</text>
+<text x="640" y="390" font-size="14" fill="#48606a" text-anchor="start" font-weight="600">Tipus</text>
+<rect x="28" y="402" width="744" height="36" rx="7" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.5"/>
+<text x="40" y="425" font-size="14" fill="#17313a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">192.168.10.20:51000</text>
+<text x="268" y="425" font-size="14" fill="#17313a" text-anchor="start" font-weight="600" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">203.0.113.2:51000</text>
+<text x="484" y="425" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">PC A</text>
+<text x="640" y="425" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">PAT</text>
+<rect x="28" y="444" width="744" height="36" rx="7" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.5"/>
+<text x="40" y="467" font-size="14" fill="#17313a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">192.168.10.21:51000</text>
+<text x="268" y="467" font-size="14" fill="#17313a" text-anchor="start" font-weight="600" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">203.0.113.2:1024</text>
+<text x="484" y="467" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">PC B</text>
+<text x="640" y="467" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">PAT</text>
+<rect x="28" y="486" width="744" height="36" rx="7" fill="#f0e8f8" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="40" y="509" font-size="14" fill="#17313a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">192.168.10.10:443</text>
+<text x="268" y="509" font-size="14" fill="#17313a" text-anchor="start" font-weight="600" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">203.0.113.2:443</text>
+<text x="484" y="509" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Algú de fora</text>
+<text x="640" y="509" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Reenviament</text>
+<text x="28" y="552" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">PC A i PC B fan servir el mateix port 51000. R1 en canvia un perquè, quan torni la resposta,</text>
+<text x="28" y="572" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">sàpiga de qui és. Sense la tercera fila, ningú de fora podria arribar al servidor web.</text>
+</svg>

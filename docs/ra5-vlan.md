@@ -31,14 +31,16 @@ Un port d'accés pertany a una sola VLAN i envia les trames sense etiquetar. Un 
 
 ```text
 SW1(config)# vlan 10
-SW1(config-vlan)# name ALUMNES
+SW1(config-vlan)# name USUARIS
+SW1(config)# vlan 999
+SW1(config-vlan)# name NATIVA-SENSE-US
 SW1(config)# interface FastEthernet0/1
 SW1(config-if)# switchport mode access
 SW1(config-if)# switchport access vlan 10
 SW1(config)# interface GigabitEthernet0/1
 SW1(config-if)# switchport trunk encapsulation dot1q   ! només als models que també admeten ISL
 SW1(config-if)# switchport mode trunk
-SW1(config-if)# switchport trunk native vlan 99
+SW1(config-if)# switchport trunk native vlan 999         ! una VLAN sense cap equip
 SW1(config-if)# switchport trunk allowed vlan 10,20,99
 SW1# show vlan brief
 SW1# show interfaces trunk
@@ -47,19 +49,24 @@ SW1# show interfaces GigabitEthernet0/1 switchport
 
 Els apunts de 2021 mostraven un Catalyst 3524 XL amb el troncal en ISL, el protocol propietari de Cisco. ISL ja no existeix als equips actuals: els Catalyst 2960-X i 3850 només fan 802.1Q. **La VLAN nativa ha de coincidir als dos extrems** (CDP avisa si no és així) i, per seguretat, no ha de ser la VLAN 1.
 
+<figure markdown="span">
+  [![Esquema de dos commutadors units per un troncal i un encaminador amb una subinterfície per a cada VLAN](assets/images/vlan-troncals.svg){ width="800" loading=lazy }](assets/images/vlan-troncals.svg)
+  <figcaption>Mateixa VLAN: pel troncal. VLAN diferents: sempre per l'encaminador.</figcaption>
+</figure>
+
 ## 3. Encaminament entre VLAN amb un encaminador (router-on-a-stick)
 
 Una sola interfície física es divideix en subinterfícies, una per VLAN, cadascuna amb la seva adreça de passarel·la:
 
 ```text
-R1(config)# interface GigabitEthernet0/0/0
+R1(config)# interface GigabitEthernet0/0
 R1(config-if)# no shutdown
-R1(config)# interface GigabitEthernet0/0/0.10
+R1(config)# interface GigabitEthernet0/0.10
 R1(config-subif)# encapsulation dot1Q 10
-R1(config-subif)# ip address 192.168.4.1 255.255.255.0
-R1(config)# interface GigabitEthernet0/0/0.20
+R1(config-subif)# ip address 192.168.10.1 255.255.255.0
+R1(config)# interface GigabitEthernet0/0.20
 R1(config-subif)# encapsulation dot1Q 20
-R1(config-subif)# ip address 10.0.0.1 255.0.0.0
+R1(config-subif)# ip address 192.168.20.1 255.255.255.0
 ```
 
 El port del commutador on es connecta l'encaminador ha de ser troncal.
@@ -71,7 +78,7 @@ En un Catalyst 3850 es pot encaminar sense encaminador extern: es crea una inter
 ```text
 SW3(config)# ip routing
 SW3(config)# interface vlan 10
-SW3(config-if)# ip address 192.168.4.1 255.255.255.0
+SW3(config-if)# ip address 192.168.10.1 255.255.255.0
 SW3(config-if)# no shutdown
 ```
 

@@ -221,6 +221,11 @@ Cada VLAN és una subxarxa i els equips de VLAN diferents necessiten un disposit
 
 **Router-on-a-stick**:
 
+<figure markdown="span">
+  [![Esquema de dos commutadors units per un troncal i un encaminador amb una subinterfície per a cada VLAN](../assets/images/vlan-troncals.svg){ width="800" loading=lazy }](../assets/images/vlan-troncals.svg)
+  <figcaption>Mateixa VLAN: pel troncal. VLAN diferents: sempre per l'encaminador.</figcaption>
+</figure>
+
 ```text
 R1(config)# interface gigabitethernet0/0
 R1(config-if)#  no shutdown

@@ -83,6 +83,11 @@ Exemple de taula de PAT, amb tres equips que comparteixen l'adreça 203.0.113.2:
 
 El dispositiu NAT intenta mantenir el port original; si ja està en ús, en tria un altre. Amb una sola adreça pública hi pot haver desenes de milers de connexions simultànies (fins a uns 65 000 ports per protocol).
 
+<figure markdown="span">
+  [![Dos PC i un servidor web comparteixen una adreça pública; a sota, la taula de traducció de l'encaminador](../assets/images/nat-pat.svg){ width="800" loading=lazy }](../assets/images/nat-pat.svg)
+  <figcaption>PAT cap a fora i reenviament de ports cap a dins, amb la mateixa adreça pública.</figcaption>
+</figure>
+
 ### Avantatges i inconvenients (criteri 7.1)
 
 | Avantatges | Inconvenients |
