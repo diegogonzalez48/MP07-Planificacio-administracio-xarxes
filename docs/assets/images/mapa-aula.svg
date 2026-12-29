@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 690" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">De l&#x27;aula al CPD</title>
+<desc id="d">El commutador sw2profe dona la VLAN 201 a l&#x27;aula, 192.168.150.0/24 amb passarel·la .254, i les VLAN 700 i 701, aïllades. Els troncals van de commutador en commutador fins als servidors SuperMicro del CPD. A Proxmox, vmbr0 rep les VLAN i vmbr1 és una xarxa interna sense targeta real ni Internet. La gestió IPMI és una xarxa a part.</desc>
+<defs></defs>
+<rect x="1" y="1" width="798" height="688" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">De l&#x27;aula al CPD</text>
+<rect x="28" y="64" width="330" height="220" rx="12" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.6"/>
+<text x="42" y="87" font-size="15" fill="#0b57a4" text-anchor="start" font-weight="700">VLAN 201 · Aula</text>
+<text x="42" y="108" font-size="14" fill="#17313a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">192.168.150.0/24</text>
+<rect x="548" y="64" width="224" height="220" rx="12" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="562" y="87" font-size="15" fill="#b3261e" text-anchor="start" font-weight="700">VLAN 700 i 701</text>
+<rect x="28" y="392" width="744" height="236" rx="12" fill="#f1f5f6" stroke="#48606a" stroke-width="1.5"/>
+<text x="42" y="416" font-size="16" fill="#48606a" text-anchor="start" font-weight="700">CPD</text>
+<polyline points="122,160 453,160" fill="none" stroke="#0b57a4" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="453,176 640,176" fill="none" stroke="#b3261e" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<circle cx="95" cy="160" r="27" fill="#0b57a4"/><g stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M78 155h12m-5-5l5 5l-5 5M112 165h-12m5-5l-5 5l5 5"/><path d="M100 154v-11m-5 5l5-5l5 5M90 166v11m-5-5l5 5l5-5"/></g>
+<text x="95" y="207" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">Passarel·la</text>
+<text x="95" y="226" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">192.168.150.254</text>
+<polyline points="205,160 205,212" fill="none" stroke="#0b57a4" stroke-width="2" stroke-linejoin="round"/>
+<rect x="185" y="211" width="40" height="27" rx="3" fill="#0b57a4"/><rect x="189" y="215" width="32" height="19" fill="#fff"/><path d="M201 238h8v5h7v4h-22v-4h7z" fill="#0b57a4"/>
+<polyline points="260,160 260,212" fill="none" stroke="#0b57a4" stroke-width="2" stroke-linejoin="round"/>
+<rect x="240" y="211" width="40" height="27" rx="3" fill="#0b57a4"/><rect x="244" y="215" width="32" height="19" fill="#fff"/><path d="M256 238h8v5h7v4h-22v-4h7z" fill="#0b57a4"/>
+<polyline points="315,160 315,212" fill="none" stroke="#0b57a4" stroke-width="2" stroke-linejoin="round"/>
+<rect x="295" y="211" width="40" height="27" rx="3" fill="#0b57a4"/><rect x="299" y="215" width="32" height="19" fill="#fff"/><path d="M311 238h8v5h7v4h-22v-4h7z" fill="#0b57a4"/>
+<text x="260" y="270" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">Equips de l&#x27;aula</text>
+<rect x="638" y="154" width="44" height="13" rx="2.5" fill="#b3261e"/><circle cx="674" cy="160.5" r="2.4" fill="#fff"/><rect x="644" y="159.2" width="16" height="2.6" fill="#fff"/>
+<rect x="638" y="169" width="44" height="13" rx="2.5" fill="#b3261e"/><circle cx="674" cy="175.5" r="2.4" fill="#fff"/><rect x="644" y="174.2" width="16" height="2.6" fill="#fff"/>
+<rect x="638" y="184" width="44" height="13" rx="2.5" fill="#b3261e"/><circle cx="674" cy="190.5" r="2.4" fill="#fff"/><rect x="644" y="189.2" width="16" height="2.6" fill="#fff"/>
+<text x="660" y="222" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">Projectes aïllats</text>
+<text x="660" y="242" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">Sense sortida a l&#x27;aula</text>
+<polyline points="453,238 453,340 453,478" fill="none" stroke="#6a3d9a" stroke-width="6" stroke-linejoin="round"/>
+<rect x="415" y="149" width="76" height="38" rx="6" fill="#00695c"/><g stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M431 162h42m-6-5l6 5l-6 5M475 175h-42m6-5l-6 5l6 5"/></g>
+<rect x="415" y="321" width="76" height="38" rx="6" fill="#00695c"/><g stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M431 334h42m-6-5l6 5l-6 5M475 347h-42m6-5l-6 5l6 5"/></g>
+<text x="453" y="210" font-size="15" fill="#17313a" text-anchor="middle" font-weight="700">sw2profe</text>
+<text x="453" y="229" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">Catalyst 3500 XL</text>
+<rect x="409.0" y="256.1" width="88" height="23.8" rx="6" fill="#f0e8f8" stroke="#6a3d9a" stroke-width="1.2"/>
+<text x="453" y="272.9" font-size="14" fill="#6a3d9a" text-anchor="middle" font-weight="600">Fa0/23–24</text>
+<text x="504" y="336" font-size="15" fill="#6a3d9a" text-anchor="start" font-weight="700">Troncals 802.1Q</text>
+<text x="504" y="356" font-size="14" fill="#48606a" text-anchor="start" font-weight="400">de commutador en commutador</text>
+<rect x="238" y="430" width="518" height="182" rx="12" fill="#ffffff" stroke="#00695c" stroke-width="1.6"/>
+<text x="252" y="453" font-size="15" fill="#00695c" text-anchor="start" font-weight="700">Servidors SuperMicro · Proxmox VE</text>
+<rect x="254" y="478" width="486" height="54" rx="8" fill="#e0f2f0" stroke="#00695c" stroke-width="1.5"/>
+<text x="268" y="511" font-size="15" fill="#00695c" text-anchor="start" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">vmbr0</text>
+<text x="334" y="500" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Connectat al troncal: rep les VLAN.</text>
+<text x="334" y="520" font-size="14" fill="#48606a" text-anchor="start" font-weight="400">Màquines virtuals que surten a la xarxa.</text>
+<rect x="254" y="544" width="486" height="54" rx="8" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="268" y="577" font-size="15" fill="#b3261e" text-anchor="start" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">vmbr1</text>
+<text x="334" y="566" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Aïllat: sense targeta real ni Internet.</text>
+<text x="334" y="586" font-size="14" fill="#48606a" text-anchor="start" font-weight="400">Les màquines només es veuen entre elles.</text>
+<rect x="44" y="430" width="164" height="182" rx="12" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="58" y="453" font-size="15" fill="#b3261e" text-anchor="start" font-weight="700">Gestió · IPMI</text>
+<text x="58" y="482" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Xarxa a part.</text>
+<text x="58" y="504" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Engega i atura</text>
+<text x="58" y="526" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">els servidors</text>
+<text x="58" y="548" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">encara que no</text>
+<text x="58" y="570" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">arrenquin.</text>
+<polyline points="208,521 238,521" fill="none" stroke="#b3261e" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="40,660 84,660" fill="none" stroke="#b3261e" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="96" y="665" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Línia o vora discontínua: xarxa aïllada.</text>
+</svg>

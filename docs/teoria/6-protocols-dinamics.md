@@ -407,6 +407,11 @@ R2:  O>* 192.168.30.0/24  [110/120]  via 10.0.12.1, a21     ← 10 + 100 + 10
 
 Seqüència: la interfície cau → R2 i R3 generen un **LSA** nou → s'inunda per tota l'àrea → cada encaminador actualitza la seva còpia de la base de dades i **torna a executar Dijkstra** → taula nova. Ningú no ha hagut d'esperar cap temporitzador, perquè la interfície ha caigut.
 
+<figure markdown="span">
+  [![Tres encaminadors en triangle: OSPF tria el camí de cost 30 i, si cau un enllaç, el de cost 110](../assets/images/ospf-costos.svg){ width="800" loading=lazy }](../assets/images/ospf-costos.svg)
+  <figcaption>El mateix destí abans i després de perdre l'enllaç R2–R3.</figcaption>
+</figure>
+
 Si l'avaria no fa caure la interfície (un commutador entremig, per exemple), cal esperar l'**interval Dead**: 40 segons per defecte a Ethernet. Per això s'escurcen els temporitzadors o es fa servir **BFD**.
 
 Amb RIP, si no cau la interfície, la ruta no es dona per perduda fins als **180 segons**.

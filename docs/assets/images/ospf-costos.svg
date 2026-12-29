@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">OSPF tria el camí més barat, no el més curt</title>
+<desc id="d">Tres encaminadors en triangle. R1-R2 i R2-R3 tenen cost 10; R1-R3, cost 100. De R1 a la LAN de R3 el camí per R2 costa 30. Si cau l&#x27;enllaç R2-R3, OSPF passa a l&#x27;enllaç directe, amb cost 110.</desc>
+<defs></defs>
+<rect x="1" y="1" width="798" height="558" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">OSPF tria el camí més barat, no el més curt</text>
+<rect x="28" y="62" width="364" height="400" rx="12" fill="#ffffff" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="210" y="90" font-size="17" fill="#00695c" text-anchor="middle" font-weight="700">Tot funciona</text>
+<polyline points="90,270 330,270" fill="none" stroke="#48606a" stroke-width="3" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<polyline points="90,270 210,150 330,270 330,372" fill="none" stroke="#00695c" stroke-width="8" stroke-linejoin="round"/>
+<circle cx="90" cy="270" r="27" fill="#00695c"/><g stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M73 265h12m-5-5l5 5l-5 5M107 275h-12m5-5l-5 5l5 5"/><path d="M95 264v-11m-5 5l5-5l5 5M85 276v11m-5-5l5 5l5-5"/></g>
+<circle cx="210" cy="150" r="27" fill="#00695c"/><g stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M193 145h12m-5-5l5 5l-5 5M227 155h-12m5-5l-5 5l5 5"/><path d="M215 144v-11m-5 5l5-5l5 5M205 156v11m-5-5l5 5l5-5"/></g>
+<circle cx="330" cy="270" r="27" fill="#00695c"/><g stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M313 265h12m-5-5l5 5l-5 5M347 275h-12m5-5l-5 5l5 5"/><path d="M335 264v-11m-5 5l5-5l5 5M325 276v11m-5-5l5 5l5-5"/></g>
+<text x="90" y="318" font-size="16" fill="#17313a" text-anchor="middle" font-weight="700">R1</text>
+<text x="248" y="145" font-size="16" fill="#17313a" text-anchor="start" font-weight="700">R2</text>
+<text x="292" y="306" font-size="16" fill="#17313a" text-anchor="end" font-weight="700">R3</text>
+<rect x="133.5" y="197.25" width="33" height="25.5" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.2"/>
+<text x="150" y="215.25" font-size="15" fill="#00695c" text-anchor="middle" font-weight="600">10</text>
+<rect x="253.5" y="197.25" width="33" height="25.5" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.2"/>
+<text x="270" y="215.25" font-size="15" fill="#00695c" text-anchor="middle" font-weight="600">10</text>
+<rect x="189.0" y="257.25" width="42" height="25.5" rx="6" fill="#ffffff" stroke="#48606a" stroke-width="1.2"/>
+<text x="210" y="275.25" font-size="15" fill="#48606a" text-anchor="middle" font-weight="600">100</text>
+<rect x="313.5" y="321.25" width="33" height="25.5" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.2"/>
+<text x="330" y="339.25" font-size="15" fill="#00695c" text-anchor="middle" font-weight="600">10</text>
+<rect x="242" y="366" width="140" height="32" rx="7" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.5"/>
+<text x="312" y="387" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">192.168.30.0/24</text>
+<text x="48" y="426" font-size="15" fill="#17313a" text-anchor="start" font-weight="400">Per R2:</text>
+<text x="112" y="426" font-size="16" fill="#00695c" text-anchor="start" font-weight="700">10 + 10 + 10 = 30</text>
+<text x="48" y="448" font-size="14" fill="#48606a" text-anchor="start" font-weight="400">Directe: 100 + 10 = 110. Més car.</text>
+<rect x="408" y="62" width="364" height="400" rx="12" fill="#ffffff" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="590" y="90" font-size="17" fill="#b3261e" text-anchor="middle" font-weight="700">Cau l&#x27;enllaç R2–R3</text>
+<polyline points="470,270 590,150" fill="none" stroke="#48606a" stroke-width="3" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<polyline points="590,150 710,270" fill="none" stroke="#b3261e" stroke-width="3" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<polyline points="470,270 710,270 710,372" fill="none" stroke="#00695c" stroke-width="8" stroke-linejoin="round"/>
+<circle cx="470" cy="270" r="27" fill="#00695c"/><g stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M453 265h12m-5-5l5 5l-5 5M487 275h-12m5-5l-5 5l5 5"/><path d="M475 264v-11m-5 5l5-5l5 5M465 276v11m-5-5l5 5l5-5"/></g>
+<circle cx="590" cy="150" r="27" fill="#00695c"/><g stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M573 145h12m-5-5l5 5l-5 5M607 155h-12m5-5l-5 5l5 5"/><path d="M595 144v-11m-5 5l5-5l5 5M585 156v11m-5-5l5 5l5-5"/></g>
+<circle cx="710" cy="270" r="27" fill="#00695c"/><g stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M693 265h12m-5-5l5 5l-5 5M727 275h-12m5-5l-5 5l5 5"/><path d="M715 264v-11m-5 5l5-5l5 5M705 276v11m-5-5l5 5l5-5"/></g>
+<text x="470" y="318" font-size="16" fill="#17313a" text-anchor="middle" font-weight="700">R1</text>
+<text x="628" y="145" font-size="16" fill="#17313a" text-anchor="start" font-weight="700">R2</text>
+<text x="672" y="306" font-size="16" fill="#17313a" text-anchor="end" font-weight="700">R3</text>
+<rect x="513.5" y="197.25" width="33" height="25.5" rx="6" fill="#ffffff" stroke="#48606a" stroke-width="1.2"/>
+<text x="530" y="215.25" font-size="15" fill="#48606a" text-anchor="middle" font-weight="600">10</text>
+<circle cx="650" cy="210" r="15" fill="#b3261e"/><path d="M644 204l12 12m0-12l-12 12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<rect x="569.0" y="257.25" width="42" height="25.5" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.2"/>
+<text x="590" y="275.25" font-size="15" fill="#00695c" text-anchor="middle" font-weight="600">100</text>
+<rect x="693.5" y="321.25" width="33" height="25.5" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.2"/>
+<text x="710" y="339.25" font-size="15" fill="#00695c" text-anchor="middle" font-weight="600">10</text>
+<rect x="622" y="366" width="140" height="32" rx="7" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.5"/>
+<text x="692" y="387" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">192.168.30.0/24</text>
+<text x="428" y="426" font-size="15" fill="#17313a" text-anchor="start" font-weight="400">Directe:</text>
+<text x="492" y="426" font-size="16" fill="#00695c" text-anchor="start" font-weight="700">100 + 10 = 110</text>
+<text x="428" y="448" font-size="14" fill="#48606a" text-anchor="start" font-weight="400">Més car, però és l&#x27;únic que queda.</text>
+<text x="28" y="492" font-size="15" fill="#17313a" text-anchor="start" font-weight="400">El cost surt de la velocitat: l&#x27;enllaç directe és lent i per això val 100.</text>
+<polyline points="30,526 76,526" fill="none" stroke="#00695c" stroke-width="8" stroke-linejoin="round"/>
+<text x="88" y="531" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">camí triat</text>
+<polyline points="180,526 226,526" fill="none" stroke="#48606a" stroke-width="3" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="238" y="531" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">disponible, no es fa servir</text>
+<polyline points="440,526 486,526" fill="none" stroke="#b3261e" stroke-width="3" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="498" y="531" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">tallat</text>
+</svg>

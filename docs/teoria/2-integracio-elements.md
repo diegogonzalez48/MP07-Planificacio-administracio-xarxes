@@ -271,6 +271,11 @@ Altres missatges: **DHCPNAK** (el servidor rebutja la petició), **DHCPRELEASE**
 
 Els missatges DISCOVER són de difusió i no travessen els encaminadors. Si el servidor és en una altra xarxa, l'encaminador fa d'**agent de retransmissió**: rep la difusió, la converteix en unidifusió cap al servidor i hi afegeix el camp **giaddr** (l'adreça de la interfície per on ha arribat), perquè el servidor sàpiga de quin rang ha de donar l'adreça. A Cisco: `ip helper-address`.
 
+<figure markdown="span">
+  [![Els quatre missatges DHCP entre el client, l'encaminador que fa de relay i el servidor d'una altra xarxa](../assets/images/dhcp-relay.svg){ width="800" loading=lazy }](../assets/images/dhcp-relay.svg)
+  <figcaption>Les difusions del client (línia discontínua) s'aturen a R1, que les reenvia al servidor.</figcaption>
+</figure>
+
 ### DHCP en IPv6
 
 A IPv6 l'encaminador anuncia el prefix amb missatges **RA** (*Router Advertisement*), que porten indicadors per dir al client què ha de fer: **SLAAC** (formar-se l'adreça sol), **DHCPv6 sense estat** (SLAAC per a l'adreça i DHCPv6 per al DNS) o **DHCPv6 amb estat** (DHCPv6 dona l'adreça). Els ports són UDP 546 (client) i 547 (servidor).
@@ -348,6 +353,11 @@ A Ubuntu Server la configuració persistent es fa amb **netplan** (fitxers YAML 
 | `ping` a una adreça externa | L'encaminament |
 | `ping` a un nom | La resolució DNS |
 | `tracert` (Windows) / `traceroute` o `tracepath` (Linux) | El camí salt a salt |
+
+<figure markdown="span">
+  [![Arbre de diagnosi en cinc passos: enllaç, adreça IP, passarel·la, Internet i noms](../assets/images/arbre-avaries.svg){ width="800" loading=lazy }](../assets/images/arbre-avaries.svg)
+  <figcaption>Cinc comprovacions, sempre en el mateix ordre.</figcaption>
+</figure>
 
 ## 2.12 Adaptadors sense fil: instal·lació i configuració
 

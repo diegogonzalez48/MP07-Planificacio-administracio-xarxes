@@ -219,6 +219,11 @@ Un comprovador de cables verifica la continuïtat dels 8 fils i l'ordre; un cert
 
 **Comprovar la connectivitat**: `ping` a la pròpia IP, a la passarel·la, a una IP d'Internet (per exemple 1.1.1.1) i a un nom (`ping www.xtec.cat`). Si falla el darrer però no el tercer, el problema és el DNS.
 
+<figure markdown="span">
+  [![Arbre de diagnosi en cinc passos: enllaç, adreça IP, passarel·la, Internet i noms](assets/images/arbre-avaries.svg){ width="800" loading=lazy }](assets/images/arbre-avaries.svg)
+  <figcaption>Cinc comprovacions, sempre en el mateix ordre.</figcaption>
+</figure>
+
 ## 8. Xarxes sense fils
 
 | Generació | Estàndard | Bandes | Velocitat teòrica màxima |

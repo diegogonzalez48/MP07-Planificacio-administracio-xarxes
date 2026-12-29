@@ -23,6 +23,11 @@ NAT tradueix les adreces privades de la xarxa interna (*inside*) a adreces públ
 | PAT (*overload*) | Moltes privades comparteixen una pública, distingides pel port | Sortida a Internet de qualsevol LAN |
 | Reenviament de ports | Un port de la pública → un port d'una privada | Publicar un servei concret |
 
+<figure markdown="span">
+  [![Dos PC i un servidor web comparteixen una adreça pública; a sota, la taula de traducció de l'encaminador](assets/images/nat-pat.svg){ width="800" loading=lazy }](assets/images/nat-pat.svg)
+  <figcaption>PAT cap a fora i reenviament de ports cap a dins, amb la mateixa adreça pública.</figcaption>
+</figure>
+
 ## 2. Configuració a Cisco IOS
 
 ```text

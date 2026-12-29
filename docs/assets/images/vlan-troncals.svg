@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 570" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Dues VLAN, dos commutadors i un sol cable</title>
+<desc id="d">Els commutadors S1 i S2 s&#x27;uneixen amb un troncal 802.1Q que porta trames etiquetades de les VLAN 10 i 20. Els ports d&#x27;accés envien trames sense etiqueta. L&#x27;encaminador R1 té una subinterfície per VLAN.</desc>
+<defs></defs>
+<rect x="1" y="1" width="798" height="568" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Dues VLAN, dos commutadors i un sol cable</text>
+<polyline points="230,120 230,250" fill="none" stroke="#6a3d9a" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="230,250 570,250" fill="none" stroke="#6a3d9a" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="230" cy="110" r="27" fill="#00695c"/><g stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M213 105h12m-5-5l5 5l-5 5M247 115h-12m5-5l-5 5l5 5"/><path d="M235 104v-11m-5 5l5-5l5 5M225 116v11m-5-5l5 5l5-5"/></g>
+<text x="188" y="116" font-size="16" fill="#17313a" text-anchor="end" font-weight="700">R1</text>
+<rect x="290" y="74" width="262" height="31" rx="7" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.5"/>
+<text x="302" y="95" font-size="14" fill="#0b57a4" text-anchor="start" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">G0/0.10</text>
+<text x="540" y="95" font-size="14" fill="#17313a" text-anchor="end" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">192.168.10.1</text>
+<rect x="290" y="112" width="262" height="31" rx="7" fill="#fdeedd" stroke="#a34700" stroke-width="1.5"/>
+<text x="302" y="133" font-size="14" fill="#a34700" text-anchor="start" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">G0/0.20</text>
+<text x="540" y="133" font-size="14" fill="#17313a" text-anchor="end" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">192.168.20.1</text>
+<text x="568" y="95" font-size="14" fill="#48606a" text-anchor="start" font-weight="400">passarel·la VLAN 10</text>
+<text x="568" y="133" font-size="14" fill="#48606a" text-anchor="start" font-weight="400">passarel·la VLAN 20</text>
+<rect x="194.0" y="171.1" width="72" height="23.8" rx="6" fill="#f0e8f8" stroke="#6a3d9a" stroke-width="1.2"/>
+<text x="230" y="187.9" font-size="14" fill="#6a3d9a" text-anchor="middle" font-weight="600">Troncal</text>
+<rect x="336.0" y="202.1" width="128" height="23.8" rx="6" fill="#f0e8f8" stroke="#6a3d9a" stroke-width="1.2"/>
+<text x="400" y="218.9" font-size="14" fill="#6a3d9a" text-anchor="middle" font-weight="600">Troncal 802.1Q</text>
+<rect x="318" y="266" width="30" height="25" rx="4" fill="#0b57a4" stroke="#0b57a4" stroke-width="1.5"/>
+<text x="333" y="284" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700">10</text>
+<rect x="348" y="266" width="50" height="25" rx="4" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.5"/>
+<text x="373" y="283" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">trama</text>
+<rect x="410" y="266" width="30" height="25" rx="4" fill="#a34700" stroke="#a34700" stroke-width="1.5"/>
+<text x="425" y="284" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700">20</text>
+<rect x="440" y="266" width="50" height="25" rx="4" fill="#fdeedd" stroke="#a34700" stroke-width="1.5"/>
+<text x="465" y="283" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">trama</text>
+<text x="400" y="311" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">amb etiqueta de VLAN</text>
+<polyline points="208,262 150,392" fill="none" stroke="#0b57a4" stroke-width="3" stroke-linejoin="round"/>
+<rect x="130" y="395" width="40" height="27" rx="3" fill="#0b57a4"/><rect x="134" y="399" width="32" height="19" fill="#fff"/><path d="M146 422h8v5h7v4h-22v-4h7z" fill="#0b57a4"/>
+<text x="150" y="456" font-size="15" fill="#17313a" text-anchor="middle" font-weight="600">PC A</text>
+<text x="150" y="476" font-size="13" fill="#0b57a4" text-anchor="middle" font-weight="700">VLAN 10 · USUARIS</text>
+<polyline points="252,262 310,392" fill="none" stroke="#a34700" stroke-width="3" stroke-linejoin="round"/>
+<rect x="288" y="390" width="44" height="13" rx="2.5" fill="#a34700"/><circle cx="324" cy="396.5" r="2.4" fill="#fff"/><rect x="294" y="395.2" width="16" height="2.6" fill="#fff"/>
+<rect x="288" y="405" width="44" height="13" rx="2.5" fill="#a34700"/><circle cx="324" cy="411.5" r="2.4" fill="#fff"/><rect x="294" y="410.2" width="16" height="2.6" fill="#fff"/>
+<rect x="288" y="420" width="44" height="13" rx="2.5" fill="#a34700"/><circle cx="324" cy="426.5" r="2.4" fill="#fff"/><rect x="294" y="425.2" width="16" height="2.6" fill="#fff"/>
+<text x="310" y="456" font-size="15" fill="#17313a" text-anchor="middle" font-weight="600">Servidor A</text>
+<text x="310" y="476" font-size="13" fill="#a34700" text-anchor="middle" font-weight="700">VLAN 20 · SERVIDORS</text>
+<polyline points="548,262 490,392" fill="none" stroke="#0b57a4" stroke-width="3" stroke-linejoin="round"/>
+<rect x="470" y="395" width="40" height="27" rx="3" fill="#0b57a4"/><rect x="474" y="399" width="32" height="19" fill="#fff"/><path d="M486 422h8v5h7v4h-22v-4h7z" fill="#0b57a4"/>
+<text x="490" y="456" font-size="15" fill="#17313a" text-anchor="middle" font-weight="600">PC B</text>
+<text x="490" y="476" font-size="13" fill="#0b57a4" text-anchor="middle" font-weight="700">VLAN 10 · USUARIS</text>
+<polyline points="592,262 650,392" fill="none" stroke="#a34700" stroke-width="3" stroke-linejoin="round"/>
+<rect x="628" y="390" width="44" height="13" rx="2.5" fill="#a34700"/><circle cx="664" cy="396.5" r="2.4" fill="#fff"/><rect x="634" y="395.2" width="16" height="2.6" fill="#fff"/>
+<rect x="628" y="405" width="44" height="13" rx="2.5" fill="#a34700"/><circle cx="664" cy="411.5" r="2.4" fill="#fff"/><rect x="634" y="410.2" width="16" height="2.6" fill="#fff"/>
+<rect x="628" y="420" width="44" height="13" rx="2.5" fill="#a34700"/><circle cx="664" cy="426.5" r="2.4" fill="#fff"/><rect x="634" y="425.2" width="16" height="2.6" fill="#fff"/>
+<text x="650" y="456" font-size="15" fill="#17313a" text-anchor="middle" font-weight="600">Servidor B</text>
+<text x="650" y="476" font-size="13" fill="#a34700" text-anchor="middle" font-weight="700">VLAN 20 · SERVIDORS</text>
+<rect x="192" y="231" width="76" height="38" rx="6" fill="#00695c"/><g stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M208 244h42m-6-5l6 5l-6 5M252 257h-42m6-5l-6 5l6 5"/></g>
+<rect x="532" y="231" width="76" height="38" rx="6" fill="#00695c"/><g stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M548 244h42m-6-5l6 5l-6 5M592 257h-42m6-5l-6 5l6 5"/></g>
+<text x="178" y="256" font-size="16" fill="#17313a" text-anchor="end" font-weight="700">S1</text>
+<text x="622" y="256" font-size="16" fill="#17313a" text-anchor="start" font-weight="700">S2</text>
+<rect x="170.0" y="340.95" width="120" height="22.099999999999998" rx="6" fill="#ffffff" stroke="#48606a" stroke-width="1.2"/>
+<text x="230" y="356.55" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">sense etiqueta</text>
+<rect x="510.0" y="340.95" width="120" height="22.099999999999998" rx="6" fill="#ffffff" stroke="#48606a" stroke-width="1.2"/>
+<text x="570" y="356.55" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">sense etiqueta</text>
+<rect x="28" y="496" width="744" height="56" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="519" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">PC A → PC B (mateixa VLAN): passa pel troncal i no necessita R1.</text>
+<text x="44" y="541" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">PC A → Servidor A (VLAN diferents): ha de pujar a R1, encara que siguin al mateix S1.</text>
+</svg>

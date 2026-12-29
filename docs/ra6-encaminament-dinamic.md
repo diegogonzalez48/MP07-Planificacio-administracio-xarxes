@@ -57,6 +57,11 @@ cost = \frac{\text{amplada de banda de referència}}{\text{amplada de banda de l
 
 La referència per defecte és 100 Mbit/s, de manera que FastEthernet, Gigabit i 10 Gigabit tenen tots cost 1. Cal pujar-la (igual a tots els encaminadors) perquè OSPF els distingeixi.
 
+<figure markdown="span">
+  [![Tres encaminadors en triangle: OSPF tria el camí de cost 30 i, si cau un enllaç, el de cost 110](assets/images/ospf-costos.svg){ width="800" loading=lazy }](assets/images/ospf-costos.svg)
+  <figcaption>El mateix destí abans i després de perdre l'enllaç R2–R3 (costos de l'exemple de teoria, amb referència de 10 Gbit/s).</figcaption>
+</figure>
+
 ```text
 R1(config)# router ospf 1                        ! l'identificador de procés és local
 R1(config-router)# router-id 1.1.1.1
