@@ -188,8 +188,8 @@ def espera(f, s=12):
         time.sleep(.5)
 
 
-def ping(a, ip, n=1):
-    return dins(a, f'ping -n -c {n} -W 1 {ip}')[0] == 0
+def ping(a, ip):
+    return dins(a, f'ping -n -c 1 -w 5 {ip}')[0] == 0          # fins a 5 segons: el primer paquet pot esperar l'ARP
 
 
 def web(a, desti, port=80, resposta=None):
@@ -273,7 +273,7 @@ def p2():
     yield 'pc1 arriba a la seva passarel·la', ping('pc1', '192.168.10.1'), 'la subinterfície eth3.10 de r1'
     yield 'pc4 arriba a la seva passarel·la', ping('pc4', '192.168.20.1'), 'la subinterfície eth3.20 de r1'
     yield 'pc1 arriba a pc4, d\'una VLAN a l\'altra', ping('pc1', '192.168.20.14'), 'el reenviament de r1: sysctl net.ipv4.ip_forward'
-    yield 'hi arriba passant per r1 (TTL 63)', 'ttl=63' in dins('pc1', 'ping -n -c 1 -W 1 192.168.20.14')[1], 'si el TTL és 64, són a la mateixa VLAN'
+    yield 'hi arriba passant per r1 (TTL 63)', 'ttl=63' in dins('pc1', 'ping -n -c 1 -w 5 192.168.20.14')[1], 'si el TTL és 64, són a la mateixa VLAN'
 
 
 def p3():
@@ -287,9 +287,9 @@ def p3():
 def p4():
     n = [espera(lambda: veins(r) == 2, 50) and 2 for r in ROUTERS]
     yield 'cada encaminador té dos veïns en estat Full', n == [2, 2, 2], 'show ip ospf neighbor'
-    yield 'r1 aprèn 192.168.30.0/24 per OSPF', origen('r1', '192.168.30.0/24') == {'ospf'}, 'encara hi ha la ruta estàtica? Guanya sempre (distància 1 contra 110)'
-    yield 'r3 aprèn les dues VLAN per OSPF', all(origen('r3', x) == {'ospf'} for x in ('192.168.10.0/24', '192.168.20.0/24')), 'eth3.10 i eth3.20 han de ser a l\'àrea 0'
-    yield 'r2 i r3 reben la ruta per defecte de r1', all(origen(r, '0.0.0.0/0') == {'ospf'} for r in ('r2', 'r3')), 'default-information originate, i que no quedin les estàtiques'
+    yield 'r1 aprèn 192.168.30.0/24 per OSPF', espera(lambda: origen('r1', '192.168.30.0/24') == {'ospf'}), 'encara hi ha la ruta estàtica? Guanya sempre (distància 1 contra 110)'
+    yield 'r3 aprèn les dues VLAN per OSPF', all(espera(lambda: origen('r3', x) == {'ospf'}) for x in ('192.168.10.0/24', '192.168.20.0/24')), 'eth3.10 i eth3.20 han de ser a l\'àrea 0'
+    yield 'r2 i r3 reben la ruta per defecte de r1', all(espera(lambda: origen(r, '0.0.0.0/0') == {'ospf'}) for r in ('r2', 'r3')), 'default-information originate, i que no quedin les estàtiques'
     i = {r: js(r, 'show ip ospf interface', True).get('interfaces', {}) for r in ROUTERS}
     pas = [('r1', 'eth3.10'), ('r1', 'eth3.20'), ('r3', 'eth2')]
     yield 'cap Hello cap als usuaris: eth3.10, eth3.20 i eth2 de r3, passives', all(i[r].get(x, {}).get('timerPassiveIface') or i[r].get(x, {}).get('passive') for r, x in pas), 'ip ospf passive'
