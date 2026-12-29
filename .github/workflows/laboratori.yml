@@ -15,15 +15,20 @@ permissions: {}
 
 jobs:
   laboratori:
-    name: Laboratori de Linux a Ubuntu 26.04
+    name: ${{ matrix.avaria && format('avaria {0}', matrix.avaria) || 'pràctiques' }} a Ubuntu 26.04
     runs-on: ubuntu-26.04
-    timeout-minutes: 40
+    timeout-minutes: 20
     permissions:
       contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        # Buit: les set pràctiques. Un número: una de les avaries.
+        avaria: ["", 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - run: sudo apt-get update -q && sudo apt-get install -y -q frr nftables curl
       - run: sudo systemctl disable --now frr
-      - run: sudo python3 proves/prova.py --sí
+      - run: sudo python3 proves/prova.py --sí ${{ matrix.avaria }}

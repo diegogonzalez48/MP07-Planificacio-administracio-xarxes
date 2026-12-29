@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prova el laboratori de Linux amb les solucions de docs/laboratori-linux.md. Ús: sudo python3 proves/prova.py --sí"""
+"""Prova el laboratori de Linux amb les solucions de docs/laboratori-linux.md. Ús: sudo python3 proves/prova.py --sí [avaria]"""
 import contextlib, io, os, pathlib, sys, time
 ARREL = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(ARREL), str(ARREL.parent / 'lab')]
@@ -41,31 +41,34 @@ def estat():
 
 print(x.sh('. /etc/os-release; echo $PRETTY_NAME; dpkg-query -W frr nftables; uname -r')[1])
 x.munta()
-for n in x.PRACTIQUES:
-    ok, s = corregeix([n])
-    diu(not ok, f'pràctica {n}: abans de la solució, el corrector no la dona per bona', s)
-    try:
+quina = [int(a) for a in sys.argv[1:] if a.isdigit()]
+if quina:           # una avaria, sobre la xarxa acabada
+    for n in x.PRACTIQUES:
         x.executa(bloc('laboratori-linux.md', f'title="p{n}.txt"'))
-    except SystemExit as e:
-        diu(False, f'pràctica {n}: la solució s\'aplica', str(e))
-    ok, s = corregeix([n])
-    print(s)
-    diu(ok, f'pràctica {n}: amb la solució, tot bé', estat())
-ok, s = corregeix(list(x.PRACTIQUES))
-diu(ok, 'totes juntes, al final', s)
-if not mal:
-    for i, (que, _) in enumerate(x.AVARIES):
-        with contextlib.redirect_stdout(io.StringIO()):
-            x.avaria([str(i + 1)])
-        time.sleep(50)
-        ok, s = corregeix(list(x.PRACTIQUES))
-        diu(not ok, f'avaria {i + 1}: el corrector la detecta. {que}', s)
-        print('\n'.join('        ' + l for l in s.splitlines() if 'FALTA' in l))
-        x.executa(ARREGLA[i])
-        x.ESTAT.unlink()
-        time.sleep(15)
-        ok, s = corregeix(list(x.PRACTIQUES))
-        diu(ok, f'avaria {i + 1}: arreglada, tot torna a anar bé', s)
+    ok, s = corregeix(list(x.PRACTIQUES))
+    diu(ok, 'totes les solucions seguides', s + estat())
+    i = quina[0] - 1
+    with contextlib.redirect_stdout(io.StringIO()):
+        x.avaria([str(i + 1)])
+    time.sleep(60)
+    ok, s = corregeix(list(x.PRACTIQUES))
+    diu(not ok, f'avaria {i + 1}: el corrector la detecta. {x.AVARIES[i][0]}', s)
+    print('\n'.join('        ' + l for l in s.splitlines() if 'FALTA' in l))
+    x.executa(ARREGLA[i])
+    time.sleep(20)
+    ok, s = corregeix(list(x.PRACTIQUES))
+    diu(ok, f'avaria {i + 1}: arreglada, tot torna a anar bé', s + estat())
+else:
+    for n in x.PRACTIQUES:
+        ok, s = corregeix([n])
+        diu(not ok, f'pràctica {n}: abans de la solució, el corrector no la dona per bona', s)
+        try:
+            x.executa(bloc('laboratori-linux.md', f'title="p{n}.txt"'))
+        except SystemExit as e:
+            diu(False, f'pràctica {n}: la solució s\'aplica', str(e))
+        ok, s = corregeix([n])
+        print(s)
+        diu(ok, f'pràctica {n}: amb la solució, tot bé', estat())
 x.desmunta()
 diu(not x.muntats() and not x.sh('pgrep -af "[m]p07-"')[1], 'desmunta no deixa res', x.sh('pgrep -af "[m]p07-"')[1])
 print(f'\n{len(mal)} malament')
