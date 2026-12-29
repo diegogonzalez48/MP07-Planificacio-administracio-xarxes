@@ -1,0 +1,29 @@
+name: Prova del laboratori de Linux
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/laboratori-linux.md", "lab/**", "proves/**", ".github/workflows/laboratori.yml"]
+  pull_request:
+    paths: ["docs/laboratori-linux.md", "lab/**", "proves/**", ".github/workflows/laboratori.yml"]
+  schedule:
+    # El dia 2 de cada mes: si un paquet nou d'Ubuntu trenca el laboratori, es veu aquí.
+    - cron: "23 5 2 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  laboratori:
+    name: Laboratori de Linux a Ubuntu 26.04
+    runs-on: ubuntu-26.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -q && sudo apt-get install -y -q frr nftables curl
+      - run: sudo systemctl disable --now frr
+      - run: sudo python3 proves/prova.py --sí

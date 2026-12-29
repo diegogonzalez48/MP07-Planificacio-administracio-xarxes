@@ -47,6 +47,7 @@ nav:
       - "7. Accés a Internet des d'una LAN": teoria/7-acces-internet.md
   - Guia del laboratori:
       - Laboratori: laboratori.md
+  - Laboratori en un sol PC (Linux): laboratori-linux.md
       - "OpenWrt al DIR-882": openwrt-dir882.md
       - "Fibra òptica al laboratori": fibra-optica.md
       - "RA1 · Estructura de les xarxes": ra1-arquitectures.md

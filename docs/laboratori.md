@@ -28,7 +28,7 @@ Cada equip treballa amb el seu propi rang dins del pla d'adreces que es dissenya
 | Commutadors D-Link DGS-1100-05 (HW B1 i V2 A1) i DGS-1510 | Gestió web i monitoratge SNMP amb Zabbix (A8) |
 | Cisco Aironet 1830i (Mobility Express), WLC 2504/3504 | Xarxa sense fils WPA2/WPA3 (A2) |
 | Cisco ASA 5508-X | Demostració de tallafoc perimetral i NAT (A7) |
-| Servidor SuperMicro H8DGT-HF amb Proxmox VE 9.3 | Màquines virtuals AlmaLinux 10.3, Ubuntu 26.04, Zabbix 7.0 LTS i IPFire |
+| Servidor SuperMicro H8DGT-HF amb Proxmox VE 9.3 | Màquines virtuals AlmaLinux 10.3, Ubuntu 26.04 (amb Zabbix 8.0 LTS) i IPFire |
 | Cables de consola, crimpadores, comprovadors de cable | Muntatge i verificació de cablejat (A2) |
 | Talladores de fibra FC-200 i FC-300, fusionadora KF-2000, *pigtails* i latiguillos SC | Preparació i fusió de fibres i comprovació d'enllaços. Vegeu [Fibra òptica al laboratori](fibra-optica.md) (A2) |
 | Convertidors de mitjà LNK-1100 (10/100BASE-TX ↔ 100BASE-FX, multimode, 1310 nm, SC) | Enllaços de fibra de 100 Mbit/s, per parelles (A2) |
@@ -38,17 +38,20 @@ Els equips declarats fora de suport (2900/3500 XL, 1841, WLC 2504, Aironet 1200)
 
 ## Programari
 
-Cisco Packet Tracer, PuTTY, screen, Tera Term, Wireshark, tcpdump, nmap, iperf3, ipcalc, mtr, Zabbix 7.0 LTS, Grafana, FRRouting, OpenWrt 25.12 (LuCI i UCI), firewalld i nftables, Python (Netmiko), expect i Git. Ampliació: GNS3 o Containerlab, Ansible, FreeRADIUS.
+Cisco Packet Tracer, PuTTY, screen, Tera Term, Wireshark, tcpdump, nmap, iperf3, ipcalc, mtr, Zabbix 8.0 LTS, Grafana, FRRouting, OpenWrt 25.12 (LuCI i UCI), firewalld i nftables, Python (Netmiko), expect i Git. Ampliació: GNS3 o Containerlab, Ansible, FreeRADIUS.
 
 !!! tip "Packet Tracer"
     Es descarrega des de [NetAcad](https://www.netacad.com/) amb el compte de l'alumne. Totes les pràctiques es fan primer
     a Packet Tracer i després amb els equips reals.
 
+!!! tip "A casa, sense equips"
+    El [laboratori en un sol PC](laboratori-linux.md) munta tres encaminadors, dos commutadors i quatre PC dins d'una màquina virtual Ubuntu, amb corrector: VLAN, rutes, OSPF, IPv6, NAT, filtratge i avaries.
+
 ## Guies de laboratori del departament
 
 Són al Moodle del mòdul.
 
-- *Desplegament de Zabbix Appliance 7.0.32 LTS a Proxmox VE 9.3 i monitoratge SNMP de D-Link DGS-1100*: base de la pràctica de monitoratge (A8).
+- *Desplegament de Zabbix Appliance 7.0.32 LTS a Proxmox VE 9.3 i monitoratge SNMP de D-Link DGS-1100*: base de la pràctica de monitoratge (A8). Està escrita per a la 7.0: la part de SNMP i dels D-Link val, però la instal·lació es fa ara amb la **8.0 LTS** ([per què i com](ra2-monitoratge.md#zabbix)).
 - *Manual bàsic de monitoratge d'Ubuntu i Apache amb SNMP i Zabbix*: comparativa SNMPv2c / SNMPv3 per a la pràctica de monitoratge (A8). Està escrit per a Ubuntu 22.04; cal adaptar-lo a Ubuntu 26.04.
 - *Manual d'implantació de FreeRADIUS a Ubuntu 26.04*: ampliació opcional d'AAA a la gestió dels encaminadors (A4). El gruix d'802.1X es treballa a C037.
 - *Manual d'ampliacions i afectacions docents de C037 i C038*: defineix què reben de l'MP07 els mòduls de ciberseguretat.

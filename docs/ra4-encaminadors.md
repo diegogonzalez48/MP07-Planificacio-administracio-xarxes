@@ -180,6 +180,22 @@ El trànsit de la mateixa LAN no passa per l'encaminador i, per tant, no es filt
 
 Els enllaços entre encaminadors només necessiten dues adreces: es fan amb /30 (o /31, RFC 3021) d'un bloc privat com 172.16.0.0/12.
 
+### Les ACL d'IPv4 no filtren IPv6
+
+Un equip amb els dos protocols necessita les dues llistes. Si només es posa la d'IPv4, el que es bloqueja per un costat entra per l'altre, i a IPv6 no hi ha cap NAT que ho tapi.
+
+```text
+RE(config)# ipv6 access-list WEB-NOMES-LOCAL-V6
+RE(config-ipv6-acl)# deny tcp any host 2001:db8:acad:10::80 eq 80
+RE(config-ipv6-acl)# deny tcp any host 2001:db8:acad:10::80 eq 443
+RE(config-ipv6-acl)# permit ipv6 any any
+RE(config)# interface Serial0/0/0
+RE(config-if)# ipv6 traffic-filter WEB-NOMES-LOCAL-V6 in     ! a IPv4 és ip access-group
+RE# show ipv6 access-list
+```
+
+Les ACL d'IPv6 sempre tenen nom i són ampliades, i fan servir prefixos (`/64`) en lloc de màscara comodí. Al final, abans del `deny` implícit, IOS deixa passar el descobriment de veïns (`nd-na` i `nd-ns`); si hi escrius un `deny ipv6 any any` per veure què es llença, **els has de permetre tu abans** o la xarxa cau.
+
 ## 11. Linux com a encaminador
 
 Qualsevol Linux amb dues interfícies pot encaminar. Cal activar el reenviament i donar a cada costat les rutes que necessita.
