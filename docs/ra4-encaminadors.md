@@ -213,6 +213,9 @@ sudo firewall-cmd --reload
 
 El DIR-882 del laboratori porta OpenWrt, un Linux pensat per a encaminadors. Les rutes estàtiques, el DHCP (dnsmasq) i el filtratge (zones de tallafoc sobre nftables) es configuren amb LuCI o amb l'ordre `uci`, i el resultat és equivalent al de les seccions 5, 7 i 9. La pàgina [OpenWrt al DIR-882](openwrt-dir882.md) té la instal·lació, els exemples i una comparativa ordre per ordre amb Cisco IOS i MikroTik.
 
+!!! tip "Quan «no va»: Trànsit segur"
+    Material opcional. La [L3](https://diegogonzalez48.github.io/Transit-Segur/l3-no-va/) té un arbre per saber fins on ha arribat un paquet, i al [lab 1](https://diegogonzalez48.github.io/Transit-Segur/labs/lab1/) diagnostiques sis avaries amb captures ja fetes: DNS, tallafocs, adreces duplicades, un DHCP fals…
+
 ## Autoavaluació
 
 ??? question "Què fa el registre de configuració 0x2142?"

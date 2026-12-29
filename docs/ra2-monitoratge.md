@@ -166,6 +166,9 @@ R1# show flow monitor MONITOR cache
 
 Col·lectors: `nfdump`/`nfcapd` i ntopng (lliures), Elastic, Splunk o el *Real-Time NetFlow Analyzer* gratuït de SolarWinds.
 
+!!! tip "Del flux al paquet: Trànsit segur"
+    Material opcional. NetFlow diu qui parla amb qui; una captura diu què ha passat. La [L2](https://diegogonzalez48.github.io/Transit-Segur/l2-filtres/) ensenya a resumir i filtrar amb Wireshark i `tshark`, i la [L3](https://diegogonzalez48.github.io/Transit-Segur/l3-no-va/), a distingir una xarxa lenta d'un servidor lent.
+
 ## 7. Mesures actives i passives
 
 - **Actives** (generen trànsit): `ping`, `traceroute`, `mtr` i `iperf3` per mesurar el rendiment real d'un enllaç (`iperf3 -s` en un extrem, `iperf3 -c <ip>` a l'altre).
