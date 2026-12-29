@@ -52,6 +52,8 @@ sudo python3 lab/xarxa.py munta
 
 En reiniciar la màquina virtual, la xarxa desapareix. Desa les ordres de cada pràctica en un fitxer: és el que entregues, i amb `executa` tornes on eres. `@sw1` vol dir «ordres de Linux a sw1» i `@r1 frr`, «ordres de FRRouting a r1».
 
+Si apliques diverses pràctiques seguides amb `executa`, espera mig minut abans de `comprova`: OSPF triga una mica a posar-se d'acord.
+
 ## Pràctica 1. VLAN i troncals
 
 Un commutador nou té tots els ports a la VLAN 1. Posa els PC a la VLAN que els toca. Els tres troncals (sw1 `eth0` cap a r1, sw1 `eth3` i sw2 `eth0` entre ells) han de portar la 10 i la 20 **etiquetades**, i cap més.

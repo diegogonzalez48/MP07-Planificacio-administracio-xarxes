@@ -45,6 +45,8 @@ quina = [int(a) for a in sys.argv[1:] if a.isdigit()]
 if quina:           # una avaria, sobre la xarxa acabada
     for n in x.PRACTIQUES:
         x.executa(bloc('laboratori-linux.md', f'title="p{n}.txt"'))
+    x.reconverge()          # aplicades de cop, OSPF encara s'ha de posar d'acord
+    time.sleep(15)
     ok, s = corregeix(list(x.PRACTIQUES))
     diu(ok, 'totes les solucions seguides', s + estat())
     i = quina[0] - 1
