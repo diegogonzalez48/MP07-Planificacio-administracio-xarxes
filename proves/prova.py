@@ -35,7 +35,7 @@ def estat():
     for r in x.ROUTERS:
         for c in ('show ip ospf neighbor', 'show ipv6 ospf6 neighbor', 'show ip route', 'show ipv6 route', 'show running-config'):
             o += f'--- {r} {c}\n' + x.vtysh(r, c)[1]
-        o += x.dins(r, 'ip -br a')[1] + x.sh(f'tail -n 5 /run/frr/{x.PRE}{r}/*.sortida')[1]
+        o += x.dins(r, 'ip -br a')[1] + x.sh(f'tail -n 5 {x.FRR}/{r}/*.sortida')[1]
     return o + x.dins('pc1', 'ip a; ip -6 route')[1]
 
 

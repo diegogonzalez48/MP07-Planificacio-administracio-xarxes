@@ -10,12 +10,12 @@
   sudo python3 lab/xarxa.py desmunta              ho esborra tot
 
 Només crea equips amb nom «mp07-…», i només esborra aquests. Fes-lo servir en una màquina virtual."""
-import json, os, pathlib, random, re, subprocess, sys, time
+import json, os, pathlib, random, re, shutil, subprocess, sys, time
 
 PRE, ROUTERS, PCS = 'mp07-', ('r1', 'r2', 'r3'), ('pc1', 'pc2', 'pc3', 'pc4')
 SWITCHES, ALTRES = ('sw1', 'sw2'), ('isp', 'web')
 EQUIPS = ROUTERS + SWITCHES + PCS + ALTRES
-ESTAT = pathlib.Path('/run/mp07-avaria')
+ESTAT, FRR = pathlib.Path('/run/mp07-avaria'), pathlib.Path('/run/mp07-frr')
 CABLES = '''isp eth0 r1 eth0
 r1 eth1 r2 eth0
 r1 eth2 r3 eth0
@@ -113,19 +113,26 @@ def munta():
     print('Xarxa muntada:', ', '.join(EQUIPS) + '. Comença per la pràctica 1.')
 
 
+def frr(r, *args):
+    """Una ordre de FRRouting dins d'un encaminador. Cada un té el seu /run/frr i el seu /etc/frr, muntats només per a ell:
+    així els perfils d'AppArmor d'Ubuntu valen tal com són, i no cal relaxar-ne cap."""
+    return ['ip', 'netns', 'exec', PRE + r, 'unshare', '-m', 'sh', '-c',
+            'mount --bind "$0/run" /run/frr && mount --bind "$0/etc" /etc/frr && exec "$@"', str(FRR / r), *args]
+
+
 def engega_frr(r):
-    n = PRE + r
-    cal(sh(f'install -d -o frr -g frr -m 750 /etc/frr/{n} /run/frr/{n} && '
-           f'echo "service integrated-vtysh-config" > /etc/frr/{n}/vtysh.conf && : > /etc/frr/{n}/frr.conf && '
-           f'chown frr:frr /etc/frr/{n}/*.conf && chmod 640 /etc/frr/{n}/*.conf'))
+    b = FRR / r
+    cal(sh(f'mkdir -p /run/frr {FRR} && chmod 755 {FRR} && install -d {b} && install -d -o frr -g frr -m 755 {b}/run && install -d -o frr -g frr -m 750 {b}/etc && '
+           f'echo "service integrated-vtysh-config" > {b}/etc/vtysh.conf && : > {b}/etc/frr.conf && '
+           f'chown frr:frr {b}/etc/*.conf && chmod 640 {b}/etc/*.conf'))
     for d in ('mgmtd', 'zebra', 'staticd', 'ospfd', 'ospf6d'):
         if pathlib.Path('/usr/lib/frr', d).exists():
             # -P 0: cap consola per TCP, només pel sòcol local
-            sortida = pathlib.Path(f'/run/frr/{n}/{d}.sortida')
+            sortida = b / f'{d}.sortida'
             with open(sortida, 'w') as o:
-                subprocess.run(['ip', 'netns', 'exec', n, f'/usr/lib/frr/{d}', '-d', '-N', n, '-P', '0'], stdin=subprocess.DEVNULL, stdout=o, stderr=o, timeout=30)
-            if not espera(lambda: pathlib.Path(f'/run/frr/{n}/{d}.vty').exists(), 10):
-                sys.exit(f'{r}: no ha engegat {d}.\n' + sortida.read_text() + sh(f'ls -la /run/frr/{n}; journalctl -n 15 --no-pager -o cat')[1])
+                subprocess.run(frr(r, f'/usr/lib/frr/{d}', '-d', '-P', '0'), stdin=subprocess.DEVNULL, stdout=o, stderr=o, timeout=30)
+            if not espera(lambda: (b / 'run' / f'{d}.vty').exists(), 10):
+                sys.exit(f'{r}: no ha engegat {d}.\n' + sortida.read_text() + sh('journalctl -k -g DENIED -n 5 --no-pager -o cat')[1])
     cal(vtysh(r, 'configure terminal\nhostname ' + r + '\nend'))
 
 
@@ -137,13 +144,8 @@ def desmunta():
                 sh(['kill', p])
         time.sleep(.2)
         sh(f'ip netns del {PRE}{e}')
-        if e in ROUTERS:
-            for d in ('/etc/frr/', '/run/frr/'):
-                p = pathlib.Path(d + PRE + e)
-                if p.is_dir():
-                    for f in p.iterdir():
-                        f.unlink()
-                    p.rmdir()
+    if FRR.is_dir():
+        shutil.rmtree(FRR)
     ESTAT.unlink(missing_ok=True)
     print('Xarxa desmuntada.')
 
@@ -151,7 +153,7 @@ def desmunta():
 # ---------------------------------------------------------------- executar ordres
 def vtysh(r, text):
     linies = [l.strip() for l in text.splitlines() if l.strip() and not l.strip().startswith('!')]
-    o = ['ip', 'netns', 'exec', PRE + r, 'vtysh', '-N', PRE + r]
+    o = frr(r, 'vtysh')
     for l in linies:
         o += ['-c', l]
     codi, s = sh(o)
@@ -392,13 +394,13 @@ def main(a):
         if len(a) != 2 or a[1] not in (EQUIPS if a[0] == 'consola' else ROUTERS):
             sys.exit('Quin equip? ' + ', '.join(EQUIPS if a[0] == 'consola' else ROUTERS))
         n = PRE + a[1]
-        fi = ['bash', '--rcfile', '/dev/fd/9'] if a[0] == 'consola' else ['vtysh', '-N', n]
-        if a[0] == 'consola':
-            r, w = os.pipe()
-            os.write(w, f'PS1="{a[1]}# "\n'.encode())
-            os.close(w)
-            os.dup2(r, 9)
-        os.execvp('ip', ['ip', 'netns', 'exec', n, *fi])
+        if a[0] == 'frr':
+            os.execvp('ip', frr(a[1], 'vtysh'))
+        r, w = os.pipe()
+        os.write(w, f'PS1="{a[1]}# "\n'.encode())
+        os.close(w)
+        os.dup2(r, 9)
+        os.execvp('ip', ['ip', 'netns', 'exec', n, 'bash', '--rcfile', '/dev/fd/9'])
     if a[0] == 'executa':
         return executa(pathlib.Path(a[1]).read_text(encoding='utf-8')) if len(a) == 2 else sys.exit('Quin fitxer?')
     if a[0] == 'avaria':
