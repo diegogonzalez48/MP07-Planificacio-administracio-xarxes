@@ -105,11 +105,14 @@ El corrector envia una difusió des de `pc1` i mira **qui la sent**. És la prov
 
 Fes que els PC arribin a `web` pel camí directe (r1 – r3). Si aquest enllaç cau, el trànsit ha de passar per r2 sense que ningú toqui res: calen rutes flotants, amb una distància més alta. Pensa en la **tornada**.
 
+!!! warning "La ruta flotant que no entra mai"
+    Si a r1 escrius `ip route 192.168.30.0/24 172.16.13.2`, sense la interfície, funciona… fins que cau l'enllaç. Llavors r1 busca com arribar a 172.16.13.2, troba **la ruta per defecte** i dona la ruta per bona: el trànsit intern surt cap a Internet i la flotant no entra mai. Amb la interfície al final (`eth2`), la ruta cau amb l'enllaç. Prova-ho de les dues maneres i mira `show ip route`: hi surt *recursive*.
+
 ??? success "Solució"
     ```text title="p3.txt"
     @r1 frr
-    ip route 192.168.30.0/24 172.16.13.2
-    ip route 192.168.30.0/24 172.16.12.2 200
+    ip route 192.168.30.0/24 172.16.13.2 eth2
+    ip route 192.168.30.0/24 172.16.12.2 eth1 200
     ip route 172.16.23.0/30 172.16.12.2
     ip route 0.0.0.0/0 203.0.113.1
 
@@ -118,8 +121,8 @@ Fes que els PC arribin a `web` pel camí directe (r1 – r3). Si aquest enllaç 
     ip route 0.0.0.0/0 172.16.12.1
 
     @r3 frr
-    ip route 0.0.0.0/0 172.16.13.1
-    ip route 0.0.0.0/0 172.16.23.1 200
+    ip route 0.0.0.0/0 172.16.13.1 eth0
+    ip route 0.0.0.0/0 172.16.23.1 eth1 200
     ```
 
 ## Pràctica 4. OSPF
@@ -134,8 +137,8 @@ Treu les rutes estàtiques (menys la de sortida a Internet de r1) i deixa que OS
 ??? success "Solució"
     ```text title="p4.txt"
     @r1 frr
-    no ip route 192.168.30.0/24 172.16.13.2
-    no ip route 192.168.30.0/24 172.16.12.2 200
+    no ip route 192.168.30.0/24 172.16.13.2 eth2
+    no ip route 192.168.30.0/24 172.16.12.2 eth1 200
     no ip route 172.16.23.0/30 172.16.12.2
     key chain VEINS
     key 1
@@ -190,8 +193,8 @@ Treu les rutes estàtiques (menys la de sortida a Internet de r1) i deixa que OS
     ip ospf authentication key-chain VEINS
 
     @r3 frr
-    no ip route 0.0.0.0/0 172.16.13.1
-    no ip route 0.0.0.0/0 172.16.23.1 200
+    no ip route 0.0.0.0/0 172.16.13.1 eth0
+    no ip route 0.0.0.0/0 172.16.23.1 eth1 200
     key chain VEINS
     key 1
     key-string Canvia-aquesta-clau

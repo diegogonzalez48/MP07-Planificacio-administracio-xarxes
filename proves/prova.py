@@ -50,11 +50,6 @@ for n in x.PRACTIQUES:
         diu(False, f'pràctica {n}: la solució s\'aplica', str(e))
     ok, s = corregeix([n])
     print(s)
-    if n == 3 and not ok:
-        x.dins('r1', 'ip link set eth2 down'); time.sleep(5)
-        for r in x.ROUTERS: print(r, x.dins(r, 'ip route; ip neigh; sysctl net.ipv4.conf.all.rp_filter net.ipv4.conf.eth1.rp_filter')[1], x.vtysh(r, 'show ip route')[1][500:])
-        print(x.dins('pc1', 'ping -n -c 2 -w 4 192.168.30.10; ip route get 192.168.30.10')[1])
-        for r, i in (('r2', '172.16.23.2'), ('r3', '192.168.10.11'), ('r3', '172.16.12.1'), ('r1', '192.168.30.10')): print(r, i, x.dins(r, 'ping -n -c 2 -w 3 ' + i)[1])
     diu(ok, f'pràctica {n}: amb la solució, tot bé', estat())
 ok, s = corregeix(list(x.PRACTIQUES))
 diu(ok, 'totes juntes, al final', s)

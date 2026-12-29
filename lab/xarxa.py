@@ -281,7 +281,7 @@ def p3():
     yield 'pc4 arriba a web', ping('pc4', '192.168.30.10'), 'la tornada de 192.168.20.0/24'
     yield 'pc1 arriba a r2 pels dos costats', ping('pc1', '172.16.12.2') and ping('pc1', '172.16.23.1'), 'les rutes de r2'
     yield 'el camí normal és r1 – r3', '172.16.13.2' in {h.get('ip') for x in rutes('r1').get('192.168.30.0/24', []) if x.get('selected') for h in x.get('nexthops', [])}, 'la ruta principal ha d\'anar per 172.16.13.2'
-    yield 'si cau l\'enllaç r1 – r3, hi arriba per r2', sense_enllac('r1', 'eth2', lambda: espera(lambda: ping('pc1', '192.168.30.10'))), 'rutes flotants a r1 i a r3'
+    yield 'si cau l\'enllaç r1 – r3, hi arriba per r2', sense_enllac('r1', 'eth2', lambda: espera(lambda: ping('pc1', '192.168.30.10'))), 'rutes flotants a r1 i a r3. Si hi són: show ip route amb el cable tret. La principal diu «recursive»?'
 
 
 def p4():
