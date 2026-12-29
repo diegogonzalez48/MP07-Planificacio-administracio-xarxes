@@ -5,7 +5,10 @@ Tota una xarxa dins d'una màquina virtual: tres encaminadors, dos commutadors, 
 !!! info "Què substitueix i què no"
     **No substitueix el bastidor ni Packet Tracer**: aquí no hi ha IOS, ni consola sèrie, ni cables. Els protocols són els mateixos (802.1Q, OSPF, NAT, IPv6), i `vtysh` s'assembla molt a l'IOS.
 
-![Esquema: isp es connecta a r1; r1, r2 i r3 formen un triangle; r1 baixa pel troncal cap a sw1 i sw2, amb pc1 i pc3 a la VLAN 10 i pc2 i pc4 a la VLAN 20; r3 té el servidor web](img/laboratori-linux.svg)
+<figure markdown="span">
+  [![Esquema: isp es connecta a r1; r1, r2 i r3 formen un triangle; r1 baixa pel troncal cap a sw1 i sw2, amb pc1 i pc3 a la VLAN 10 i pc2 i pc4 a la VLAN 20; r3 té el servidor web](assets/images/laboratori-linux.svg){ width="800" loading=lazy }](assets/images/laboratori-linux.svg)
+  <figcaption>La xarxa sencera, dins d'una sola màquina virtual.</figcaption>
+</figure>
 
 | Xarxa | IPv4 | IPv6 |
 | --- | --- | --- |
