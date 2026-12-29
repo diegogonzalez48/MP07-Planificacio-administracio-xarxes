@@ -121,8 +121,11 @@ def engega_frr(r):
     for d in ('mgmtd', 'zebra', 'staticd', 'ospfd', 'ospf6d'):
         if pathlib.Path('/usr/lib/frr', d).exists():
             # -P 0: cap consola per TCP, només pel sòcol local
-            cal(sh(['bash', '-c', f'ip netns exec {n} /usr/lib/frr/{d} -d -N {n} -P 0 </dev/null >/run/frr/{n}/{d}.sortida 2>&1 || cat /run/frr/{n}/{d}.sortida >&2; '
-                                  f'test -s /run/frr/{n}/{d}.pid || for i in 1 2 3 4 5 6 7 8 9 10; do sleep .5; test -s /run/frr/{n}/{d}.pid && exit 0; done; test -s /run/frr/{n}/{d}.pid']))
+            sortida = pathlib.Path(f'/run/frr/{n}/{d}.sortida')
+            with open(sortida, 'w') as o:
+                subprocess.run(['ip', 'netns', 'exec', n, f'/usr/lib/frr/{d}', '-d', '-N', n, '-P', '0'], stdin=subprocess.DEVNULL, stdout=o, stderr=o, timeout=30)
+            if not espera(lambda: pathlib.Path(f'/run/frr/{n}/{d}.vty').exists(), 10):
+                sys.exit(f'{r}: no ha engegat {d}.\n' + sortida.read_text() + sh(f'ls -la /run/frr/{n}; journalctl -n 15 --no-pager -o cat')[1])
     cal(vtysh(r, 'configure terminal\nhostname ' + r + '\nend'))
 
 
