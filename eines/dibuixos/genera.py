@@ -4,7 +4,8 @@
 
 Els SVG es desen al repositori: el web no carrega cap script ni cap CDN.
 Per canviar un dibuix, edita aquest fitxer i torna'l a executar; no retoquis
-els SVG a mà. Les adreces són les de les pàgines de teoria (blocs 2, 4, 5, 6 i 7).
+els SVG a mà. Les adreces són les de les pàgines de teoria (blocs 2, 4, 5, 6 i 7)
+i, al mapa, les de docs/laboratori.md.
 """
 import pathlib
 from estil import *
@@ -12,6 +13,48 @@ from estil import *
 def zona(d, x, y, w, h, nom, color, fons, ratlla=""):
     d.caixa(x, y, w, h, fons, color, 12, 1.6, ratlla)
     d.text(x + 14, y + 23, nom, 15, color, "start", 700)
+
+def mapa():
+    d = Dibuix("mapa-aula", 690, "De l'aula al CPD",
+        "El commutador sw2profe dona la VLAN 201 a l'aula, 192.168.150.0/24 amb passarel·la .254, i les VLAN 700 i 701, "
+        "aïllades. Els troncals van de commutador en commutador fins als servidors SuperMicro del CPD. A Proxmox, vmbr0 "
+        "rep les VLAN i vmbr1 és una xarxa interna sense targeta real ni Internet. La gestió IPMI és una xarxa a part.")
+    zona(d, 28, 64, 330, 220, "VLAN 201 · Aula", BLAU, BLAU_C)
+    d.text(42, 108, "192.168.150.0/24", 14, TINTA, "start", mono=True)
+    zona(d, 548, 64, 224, 220, "VLAN 700 i 701", VERMELL, VERMELL_C, "7 5")
+    d.caixa(28, 392, 744, 236, GRIS_C, SUAU, 12)
+    d.text(42, 416, "CPD", 16, SUAU, "start", 700)
+    d.linia([(122, 160), (453, 160)], BLAU, 3)
+    d.linia([(453, 176), (640, 176)], VERMELL, 2.5, "7 5")
+    d.encaminador(95, 160, BLAU)
+    d.text(95, 207, "Passarel·la", 14); d.text(95, 226, "192.168.150.254", 13, mono=True)
+    for x in (205, 260, 315):
+        d.linia([(x, 160), (x, 212)], BLAU, 2); d.pc(x, 228, BLAU)
+    d.text(260, 270, "Equips de l'aula", 14)
+    d.servidor(660, 176, VERMELL)
+    d.text(660, 222, "Projectes aïllats", 14); d.text(660, 242, "Sense sortida a l'aula", 13, SUAU)
+    d.linia([(453, 238), (453, 340), (453, 478)], LILA, 6)
+    d.commutador(453, 168); d.commutador(453, 340)
+    d.text(453, 210, "sw2profe", 15, pes=700); d.text(453, 229, "Catalyst 3500 XL", 13, SUAU)
+    d.etiqueta(453, 268, "Fa0/23–24", LILA, LILA_C, 14)
+    d.text(504, 336, "Troncals 802.1Q", 15, LILA, "start", 700)
+    d.text(504, 356, "de commutador en commutador", 14, SUAU, "start")
+    zona(d, 238, 430, 518, 182, "Servidors SuperMicro · Proxmox VE", TEAL, FONS)
+    d.caixa(254, 478, 486, 54, TEAL_C, TEAL, 8)
+    d.text(268, 511, "vmbr0", 15, TEAL, "start", 700, True)
+    d.text(334, 500, "Connectat al troncal: rep les VLAN.", 14, anc="start")
+    d.text(334, 520, "Màquines virtuals que surten a la xarxa.", 14, SUAU, "start")
+    d.caixa(254, 544, 486, 54, VERMELL_C, VERMELL, 8, ratlla="7 5")
+    d.text(268, 577, "vmbr1", 15, VERMELL, "start", 700, True)
+    d.text(334, 566, "Aïllat: sense targeta real ni Internet.", 14, anc="start")
+    d.text(334, 586, "Les màquines només es veuen entre elles.", 14, SUAU, "start")
+    zona(d, 44, 430, 164, 182, "Gestió · IPMI", VERMELL, VERMELL_C, "7 5")
+    for i, t in enumerate(("Xarxa a part.", "Engega i atura", "els servidors", "encara que no", "arrenquin.")):
+        d.text(58, 482 + i * 22, t, 14, anc="start")
+    d.linia([(208, 521), (238, 521)], VERMELL, 2.5, "7 5")
+    d.linia([(40, 660), (84, 660)], VERMELL, 2.5, "7 5")
+    d.text(96, 665, "Línia o vora discontínua: xarxa aïllada.", 14, anc="start")
+    return d
 
 def vlan():
     d = Dibuix("vlan-troncals", 570, "Dues VLAN, dos commutadors i un sol cable",
@@ -168,5 +211,5 @@ def avaries():
     return d
 
 out = pathlib.Path(__file__).resolve().parents[2] / "docs/assets/images"; out.mkdir(parents=True, exist_ok=True)
-for f in (vlan, dhcp, ospf, nat, avaries):
+for f in (mapa, vlan, dhcp, ospf, nat, avaries):
     d = f(); (out / f"{d.nom}.svg").write_text(d.svg(), encoding="utf-8")

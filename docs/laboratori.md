@@ -16,6 +16,11 @@ hacking ètic (C038) i el Projecte (0379).
 
 Cada equip treballa amb el seu propi rang dins del pla d'adreces que es dissenya a l'[RA2](ra2-integracio.md).
 
+<figure markdown="span">
+  [![Mapa de la xarxa: de l'aula, pels troncals entre commutadors, fins als servidors SuperMicro del CPD](assets/images/mapa-aula.svg){ width="800" loading=lazy }](assets/images/mapa-aula.svg)
+  <figcaption>Els troncals porten les VLAN de l'aula al CPD. El pont vmbr1 no surt mai del servidor.</figcaption>
+</figure>
+
 ## Equipament del bastidor
 
 | Equip | Ús a l'MP07 |
