@@ -210,6 +210,29 @@ def avaries():
     d.text(454, y + 40, "al ping perquè un tallafoc el bloqueja.", 14, SUAU, "start")
     return d
 
+def laboratori_linux():
+    d = Dibuix("laboratori-linux", 640, "Tota la xarxa, dins d'un sol PC",
+        "isp es connecta a r1. r1, r2 i r3 formen un triangle. r1 baixa per un troncal a sw1, que s'uneix amb sw2 per un altre troncal. "
+        "pc1 i pc3 són a la VLAN 10; pc2 i pc4, a la VLAN 20. El servidor web és darrere de r3.")
+    d.linia([(210, 96), (210, 190)], TARONJA, 3); d.linia([(210, 190), (590, 190)], TEAL, 3); d.linia([(210, 190), (590, 340)], TEAL, 3)
+    d.linia([(590, 190), (590, 340)], TEAL, 3); d.linia([(210, 190), (210, 370)], LILA, 6); d.linia([(210, 370), (430, 370)], LILA, 6)
+    d.linia([(590, 340), (720, 340), (720, 490)], TINTA, 3)
+    d.nuvol(210, 92); d.text(208, 98, "isp", 14, pes=700); d.text(262, 97, "«Internet»", 14, SUAU, "start")
+    d.text(224, 145, "203.0.113.0/24", 13, TARONJA, "start", 600, True)
+    d.etiqueta(400, 190, "172.16.12.0/30", TEAL, FONS, 13, True); d.etiqueta(400, 265, "172.16.13.0/30", TEAL, FONS, 13, True); d.etiqueta(590, 262, "172.16.23.0/30", TEAL, FONS, 13, True)
+    for x, y, n, a, dx in ((210, 190, "r1", "end", -38), (590, 190, "r2", "start", 38), (590, 340, "r3", "end", -36)):
+        d.encaminador(x, y); d.text(x + dx, y + 6, n, 17, anc=a, pes=700)
+    d.etiqueta(210, 288, "troncal 10 i 20", LILA, LILA_C, 13); d.etiqueta(320, 370, "troncal", LILA, LILA_C, 13)
+    for sw, a, b in ((210, 90, 240), (430, 390, 540)):
+        d.linia([(sw - 20, 384), (a, 470)], BLAU, 3); d.linia([(sw + 20, 384), (b, 470)], TARONJA, 3)
+    d.commutador(210, 370); d.commutador(430, 370); d.text(164, 376, "sw1", 16, anc="end", pes=700); d.text(476, 376, "sw2", 16, anc="start", pes=700)
+    for x, n, v, ip, c in ((90, "pc1", 10, "192.168.10.11", BLAU), (240, "pc2", 20, "192.168.20.12", TARONJA), (390, "pc3", 10, "192.168.10.13", BLAU), (540, "pc4", 20, "192.168.20.14", TARONJA)):
+        d.pc(x, 490, c); d.text(x, 532, n, 15, pes=700); d.text(x, 551, f"VLAN {v}", 14, c, pes=700); d.text(x, 570, ip, 13, SUAU, mono=True)
+    d.servidor(720, 494, TINTA); d.text(720, 540, "web", 15, pes=700); d.text(720, 559, "ports 80 i 81", 13, SUAU); d.text(716, 577, "192.168.30.10", 13, SUAU, mono=True)
+    d.caixa(28, 590, 744, 36, GRIS_C, VORA, 8)
+    d.text(44, 613, "Entre la VLAN 10 i la 20 sempre es passa per r1. Fins a web hi ha dos camins: directe o per r2.", 14, anc="start")
+    return d
+
 out = pathlib.Path(__file__).resolve().parents[2] / "docs/assets/images"; out.mkdir(parents=True, exist_ok=True)
-for f in (mapa, vlan, dhcp, ospf, nat, avaries):
+for f in (mapa, vlan, dhcp, ospf, nat, avaries, laboratori_linux):
     d = f(); (out / f"{d.nom}.svg").write_text(d.svg(), encoding="utf-8")
