@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 590" role="img" aria-labelledby="t d" font-family="system-ui,Segoe UI,Roboto,Arial,sans-serif"><title id="t">Laboratori de Linux i FRRouting</title><desc id="d">isp - r1; triangle r1, r2, r3; r1 - sw1 - sw2 per troncals; pc1 i pc3 a la VLAN 10, pc2 i pc4 a la VLAN 20; web darrere de r3.</desc><rect width="960" height="590" rx="12" fill="#ffffff"/>
+<line x1="240" y1="80" x2="240" y2="130" stroke="#455a64" stroke-width="2.5"/>
+<text x="248.0" y="110.0" font-size="14" text-anchor="start" fill="#263238">203.0.113.0/24</text>
+<line x1="320" y1="160" x2="640" y2="160" stroke="#455a64" stroke-width="2.5"/>
+<text x="480.0" y="153.0" font-size="14" text-anchor="middle" fill="#263238">172.16.12.0/30</text>
+<line x1="320" y1="180" x2="720" y2="295" stroke="#455a64" stroke-width="2.5"/>
+<text x="460.0" y="271.5" font-size="14" text-anchor="middle" fill="#263238">172.16.13.0/30</text>
+<line x1="720" y1="185" x2="720" y2="295" stroke="#455a64" stroke-width="2.5"/>
+<text x="730.0" y="245.0" font-size="14" text-anchor="start" fill="#263238">172.16.23.0/30</text>
+<line x1="240" y1="190" x2="240" y2="300" stroke="#455a64" stroke-width="2.5"/>
+<text x="230.0" y="250.0" font-size="14" text-anchor="end" fill="#263238">troncal 10, 20</text>
+<line x1="320" y1="330" x2="420" y2="330" stroke="#455a64" stroke-width="2.5"/>
+<line x1="370" y1="330" x2="370" y2="330" stroke="#455a64" stroke-width="2.5"/>
+<text x="370.0" y="321.0" font-size="14" text-anchor="middle" fill="#263238">troncal</text>
+<line x1="180" y1="360" x2="110" y2="480" stroke="#455a64" stroke-width="2.5"/>
+<line x1="280" y1="360" x2="290" y2="480" stroke="#455a64" stroke-width="2.5"/>
+<line x1="480" y1="360" x2="480" y2="480" stroke="#455a64" stroke-width="2.5"/>
+<line x1="560" y1="360" x2="660" y2="480" stroke="#455a64" stroke-width="2.5"/>
+<line x1="800" y1="350" x2="850" y2="480" stroke="#455a64" stroke-width="2.5"/>
+<text x="813.0" y="423.0" font-size="14" text-anchor="end" fill="#263238">192.168.30.0/24</text>
+<rect x="160" y="20" width="160" height="60" rx="8" fill="#eef0f3" stroke="#5f6b7a" stroke-width="2"/><text x="240.0" y="44" font-size="16" font-weight="700" text-anchor="middle" fill="#1b2733">isp</text>
+<text x="240.0" y="65" font-size="14" text-anchor="middle" fill="#37474f">«Internet»</text>
+<rect x="160" y="130" width="160" height="60" rx="8" fill="#fbe4e4" stroke="#b3261e" stroke-width="2"/><text x="240.0" y="154" font-size="16" font-weight="700" text-anchor="middle" fill="#1b2733">r1</text>
+<text x="240.0" y="175" font-size="14" text-anchor="middle" fill="#37474f">eth0 … eth3</text>
+<rect x="640" y="130" width="160" height="60" rx="8" fill="#fbe4e4" stroke="#b3261e" stroke-width="2"/><text x="720.0" y="154" font-size="16" font-weight="700" text-anchor="middle" fill="#1b2733">r2</text>
+<text x="720.0" y="175" font-size="14" text-anchor="middle" fill="#37474f">eth0 · eth1</text>
+<rect x="640" y="295" width="160" height="60" rx="8" fill="#fbe4e4" stroke="#b3261e" stroke-width="2"/><text x="720.0" y="319" font-size="16" font-weight="700" text-anchor="middle" fill="#1b2733">r3</text>
+<text x="720.0" y="340" font-size="14" text-anchor="middle" fill="#37474f">eth0 … eth2</text>
+<rect x="160" y="300" width="160" height="60" rx="8" fill="#e3ecfb" stroke="#3949ab" stroke-width="2"/><text x="240.0" y="324" font-size="16" font-weight="700" text-anchor="middle" fill="#1b2733">sw1</text>
+<text x="240.0" y="345" font-size="14" text-anchor="middle" fill="#37474f">eth0 … eth3</text>
+<rect x="420" y="300" width="160" height="60" rx="8" fill="#e3ecfb" stroke="#3949ab" stroke-width="2"/><text x="500.0" y="324" font-size="16" font-weight="700" text-anchor="middle" fill="#1b2733">sw2</text>
+<text x="500.0" y="345" font-size="14" text-anchor="middle" fill="#37474f">eth0 … eth2</text>
+<rect x="30" y="480" width="160" height="85" rx="8" fill="#e2f3e6" stroke="#2e7d32" stroke-width="2"/><text x="110.0" y="504" font-size="16" font-weight="700" text-anchor="middle" fill="#1b2733">pc1</text>
+<text x="110.0" y="525" font-size="14" text-anchor="middle" fill="#37474f">VLAN 10</text>
+<text x="110.0" y="544" font-size="14" text-anchor="middle" fill="#37474f">192.168.10.11</text>
+<rect x="210" y="480" width="160" height="85" rx="8" fill="#fdebd6" stroke="#c75b00" stroke-width="2"/><text x="290.0" y="504" font-size="16" font-weight="700" text-anchor="middle" fill="#1b2733">pc2</text>
+<text x="290.0" y="525" font-size="14" text-anchor="middle" fill="#37474f">VLAN 20</text>
+<text x="290.0" y="544" font-size="14" text-anchor="middle" fill="#37474f">192.168.20.12</text>
+<rect x="400" y="480" width="160" height="85" rx="8" fill="#e2f3e6" stroke="#2e7d32" stroke-width="2"/><text x="480.0" y="504" font-size="16" font-weight="700" text-anchor="middle" fill="#1b2733">pc3</text>
+<text x="480.0" y="525" font-size="14" text-anchor="middle" fill="#37474f">VLAN 10</text>
+<text x="480.0" y="544" font-size="14" text-anchor="middle" fill="#37474f">192.168.10.13</text>
+<rect x="590" y="480" width="160" height="85" rx="8" fill="#fdebd6" stroke="#c75b00" stroke-width="2"/><text x="670.0" y="504" font-size="16" font-weight="700" text-anchor="middle" fill="#1b2733">pc4</text>
+<text x="670.0" y="525" font-size="14" text-anchor="middle" fill="#37474f">VLAN 20</text>
+<text x="670.0" y="544" font-size="14" text-anchor="middle" fill="#37474f">192.168.20.14</text>
+<rect x="780" y="480" width="160" height="85" rx="8" fill="#eef0f3" stroke="#5f6b7a" stroke-width="2"/><text x="860.0" y="504" font-size="16" font-weight="700" text-anchor="middle" fill="#1b2733">web</text>
+<text x="860.0" y="525" font-size="14" text-anchor="middle" fill="#37474f">ports 80 i 81</text>
+<text x="860.0" y="544" font-size="14" text-anchor="middle" fill="#37474f">192.168.30.10</text>
+</svg>

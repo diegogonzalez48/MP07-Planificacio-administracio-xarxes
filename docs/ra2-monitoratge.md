@@ -180,9 +180,13 @@ La cadena completa és: els equips envien dades (SNMP, syslog, NetFlow) → una 
 
 ### Zabbix
 
-- **Versió del laboratori**: Zabbix Appliance 7.0 LTS en format .qcow2 a Proxmox VE 9.3, seguint la guia del departament (substitueix l'OVA de Zabbix 5.0 dels apunts de 2021). Zabbix 8.0 LTS ja és disponible i és la que fa servir C037 a 2n.
+- **Versió del laboratori**: **Zabbix 8.0 LTS** (8.0.1, desembre de 2026), amb suport complet fins al 30/11/2029. És la mateixa que fa servir C037. S'instal·la en una màquina virtual Ubuntu 26.04 a Proxmox, seguint la [L1 de Monitoratge segur](https://diegogonzalez48.github.io/Monitoratge-Segur/l01-installa/); per als commutadors i encaminadors, la [L3, SNMPv3](https://diegogonzalez48.github.io/Monitoratge-Segur/l03-snmp/).
 - **Conceptes**: *host* (equip vigilat), *template* (conjunt d'ítems; per exemple, la plantilla D-Link DGS-1100 o *Cisco IOS by SNMP*), *item* (una dada, com un OID), *trigger* (condició que genera un problema, per exemple una interfície caiguda), *action* (què fer quan salta un trigger) i *media type* (per on s'avisa).
-- Credencials per defecte de l'appliance: `root`/`zabbix` (sistema) i `Admin`/`zabbix` (web). **Cal canviar-les en arrencar.**
+- **Si ve d'una 7.0**: la 8.0 demana PHP 8.2 i PostgreSQL 15, MySQL 8.4 o MariaDB 10.11 com a mínim. Còpia de la base de dades abans, i prova la restauració.
+- Credencials inicials del web: `Admin`/`zabbix`. **Es canvien abans de posar-la a la xarxa.**
+
+!!! warning "La imatge .qcow2 de Zabbix 8.0 pot no arrencar al SuperMicro"
+    La *Zabbix Appliance* 8.0 es basa en un derivat de RHEL 10, que demana un processador **x86-64-v3**. El servidor del laboratori és anterior (per això hi fem servir AlmaLinux `x86_64_v2`). Comprova-ho a Proxmox amb `grep -c avx2 /proc/cpuinfo`: si surt 0, no la facis servir. A més, Zabbix la dona per a proves, no per a producció, i ve amb el port SSH obert i `root`/`zabbix`. Ubuntu 26.04 no té aquest problema.
 
 ### Grafana amb el connector de Zabbix
 

@@ -87,3 +87,7 @@ pip-compile --generate-hashes --strip-extras --allow-unsafe -o .github/audit/req
 ```
 
 Contingut: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca). Els textos oficials del currículum són de la Generalitat de Catalunya.
+
+## Laboratori de Linux
+
+`lab/xarxa.py` munta la xarxa de [docs/laboratori-linux.md](docs/laboratori-linux.md) amb *network namespaces*, ponts de Linux i FRRouting, i la corregeix. Les solucions de la pàgina i les set avaries es proven cada mes i a cada canvi en un Ubuntu 26.04 net (`.github/workflows/laboratori.yml`). Les ordres de Cisco, MikroTik i OpenWrt dels apunts **no** es proven soles: cal assajar-les al bastidor.

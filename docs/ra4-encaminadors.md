@@ -99,6 +99,9 @@ R1# show ip route static
 
 La ruta flotant porta una distància administrativa més alta (121) que la del protocol dinàmic o la ruta principal, i només entra a la taula quan aquella desapareix. Amb una ruta per defecte, la taula mostra *Gateway of last resort is 172.16.0.2*.
 
+!!! warning "Posa també la interfície de sortida"
+    Una ruta que només diu el salt següent es resol amb la mateixa taula. Si cau l'enllaç i hi ha una ruta per defecte, l'encaminador pot trobar el salt «per Internet», mantenir la ruta i no fer entrar mai la flotant. S'evita amb la ruta completa: `ip route 192.168.6.0 255.255.255.0 GigabitEthernet0/0/1 172.16.0.2`. Es veu passar al [laboratori en un sol PC](laboratori-linux.md#practica-3-rutes-estatiques-i-flotants).
+
 ## 6. El TTL a la sortida de ping
 
 Cada encaminador resta 1 al TTL del paquet. Windows comença amb 128 i Linux amb 64: una resposta amb TTL=126 ve d'un equip Windows que és a dos salts. Si el TTL arriba a 0, el paquet es descarta i s'envia un ICMP *Time Exceeded*; això és el que aprofita `traceroute`.
@@ -179,6 +182,22 @@ RE(config-if)# ip access-group WEB-NOMES-LOCAL in
 El trànsit de la mateixa LAN no passa per l'encaminador i, per tant, no es filtra.
 
 Els enllaços entre encaminadors només necessiten dues adreces: es fan amb /30 (o /31, RFC 3021) d'un bloc privat com 172.16.0.0/12.
+
+### Les ACL d'IPv4 no filtren IPv6
+
+Un equip amb els dos protocols necessita les dues llistes. Si només es posa la d'IPv4, el que es bloqueja per un costat entra per l'altre, i a IPv6 no hi ha cap NAT que ho tapi.
+
+```text
+RE(config)# ipv6 access-list WEB-NOMES-LOCAL-V6
+RE(config-ipv6-acl)# deny tcp any host 2001:db8:acad:10::80 eq 80
+RE(config-ipv6-acl)# deny tcp any host 2001:db8:acad:10::80 eq 443
+RE(config-ipv6-acl)# permit ipv6 any any
+RE(config)# interface Serial0/0/0
+RE(config-if)# ipv6 traffic-filter WEB-NOMES-LOCAL-V6 in     ! a IPv4 és ip access-group
+RE# show ipv6 access-list
+```
+
+Les ACL d'IPv6 sempre tenen nom i són ampliades, i fan servir prefixos (`/64`) en lloc de màscara comodí. Al final, abans del `deny` implícit, IOS deixa passar el descobriment de veïns (`nd-na` i `nd-ns`); si hi escrius un `deny ipv6 any any` per veure què es llença, **els has de permetre tu abans** o la xarxa cau.
 
 ## 11. Linux com a encaminador
 

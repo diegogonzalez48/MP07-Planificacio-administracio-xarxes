@@ -120,6 +120,34 @@ router ospf
 
 `vtysh` fa servir una sintaxi molt semblant a la de Cisco, i s'hi poden fer els mateixos `show ip ospf neighbor`. Cal tenir activat el reenviament (`net.ipv4.ip_forward = 1`).
 
+Per practicar-ho amb tres encaminadors, autenticació i avaries: [laboratori en un sol PC](laboratori-linux.md#practica-4-ospf).
+
+## 5. OSPFv3: el mateix per a IPv6
+
+OSPFv2 només porta rutes IPv4. Per a IPv6 cal **OSPFv3**, que és un altre procés: té els seus veïns i la seva base de dades, i si un cau l'altre pot continuar viu. Els veïns es parlen amb l'adreça d'enllaç local (`fe80::`), i el *router-id* continua sent un número de 32 bits, encara que a la xarxa no hi hagi cap adreça IPv4.
+
+```text
+R1(config)# ipv6 unicast-routing
+R1(config)# ipv6 router ospf 1
+R1(config-rtr)# router-id 1.1.1.1
+R1(config-rtr)# auto-cost reference-bandwidth 100000
+R1(config-rtr)# passive-interface GigabitEthernet0/0/0.10
+R1(config)# interface GigabitEthernet0/0/1
+R1(config-if)# ipv6 ospf 1 area 0
+R1# show ipv6 ospf neighbor
+R1# show ipv6 route ospf
+```
+
+| | OSPFv2 | OSPFv3 |
+| --- | --- | --- |
+| Transporta | IPv4 | IPv6 |
+| S'activa | Amb `network` o a la interfície | Només a la interfície |
+| Adreces dels Hello | 224.0.0.5 i 224.0.0.6 | FF02::5 i FF02::6 |
+| Autenticació | Clau a la interfície (HMAC-SHA-256) | IPsec o el camp d'autenticació de la RFC 7166 |
+
+!!! warning "Autentica els veïns"
+    Sense autenticació, qui es connecti a un enllaç amb OSPF pot anunciar rutes i fer passar el trànsit per casa seva. Dues mesures barates: interfícies **passives** cap als usuaris i una clau als enllaços entre encaminadors.
+
 ## Autoavaluació
 
 ??? question "Per què RIP pot triar un camí més lent?"
